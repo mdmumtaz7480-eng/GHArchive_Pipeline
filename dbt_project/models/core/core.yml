@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: dim_event_type
+    description: "Event types with a category (Code, Collaboration, Popularity, Other)."
+    columns:
+      - name: event_type
+        tests:
+          - not_null
+          - unique
+          - accepted_values:
+              values:
+                - PushEvent
+                - CreateEvent
+                - DeleteEvent
+                - PullRequestEvent
+                - PullRequestReviewEvent
+                - PullRequestReviewCommentEvent
+                - IssuesEvent
+                - IssueCommentEvent
+                - CommitCommentEvent
+                - WatchEvent
+                - ForkEvent
+                - ReleaseEvent
+                - MemberEvent
+                - PublicEvent
+                - GollumEvent
+                - SponsorshipEvent
+              config:
+                severity: warn   # GitHub may add new types; warn instead of failing the pipeline
+
+  - name: dim_repo
+    description: "One row per repository (latest known name)."
+    columns:
+      - name: repo_id
+        tests: [not_null, unique]
+
+  - name: dim_actor
+    description: "One row per GitHub account (latest known login)."
+    columns:
+      - name: actor_id
+        tests: [not_null, unique]
+
+  - name: fct_events
+    description: "One row per GitHub event."
+    columns:
+      - name: event_id
+        tests: [not_null, unique]
+      - name: event_type
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_event_type')
+              field: event_type
+      - name: repo_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_repo')
+              field: repo_id
+      - name: actor_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_actor')
+              field: actor_id

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What is the open-source world doing? A GH Archive batch data pipeline</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 10.4pt; line-height: 1.45; color: #1f2937; }
+  h1 { font-size: 22pt; margin: 0 0 4pt; line-height: 1.15; }
+  h2 { font-size: 14.5pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 2px solid #2563eb; color: #111827; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; color: #1e3a8a; break-after: avoid; }
+  p { margin: 0 0 7pt; text-align: left; }
+  ul, ol { margin: 0 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; }
+  .subtitle { font-size: 12pt; color: #4b5563; margin-bottom: 10pt; }
+  .meta { font-size: 9.5pt; color: #374151; border: 1px solid #d1d5db; background: #f9fafb; padding: 7pt 10pt; border-radius: 4pt; margin-bottom: 8pt; }
+  .meta b { color: #111827; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9.2pt; }
+  tr { break-inside: avoid; }
+  th { background: #1e3a8a; color: white; text-align: left; padding: 4pt 6pt; font-weight: 600; }
+  td { border-bottom: 1px solid #e5e7eb; padding: 4pt 6pt; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 8.8pt; background: #f1f5f9; padding: 0 2pt; border-radius: 2pt; }
+  pre { font-family: Menlo, Consolas, monospace; font-size: 8.2pt; line-height: 1.35; background: #0f172a; color: #e2e8f0; padding: 8pt 10pt; border-radius: 5pt; margin: 4pt 0 9pt; white-space: pre-wrap; break-inside: avoid; }
+  figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid #e5e7eb; }
+  figcaption { font-size: 8.8pt; color: #4b5563; margin-top: 3pt; text-align: center; }
+  .callout { border-left: 4px solid #2563eb; background: #eff6ff; padding: 6pt 10pt; margin: 6pt 0 10pt; font-size: 9.8pt; break-inside: avoid; }
+  .kpi { display: flex; gap: 8pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .kpi div { flex: 1; border: 1px solid #d1d5db; border-radius: 5pt; padding: 6pt 8pt; text-align: center; background: #f9fafb; }
+  .kpi b { display: block; font-size: 15pt; color: #1e3a8a; }
+  .kpi span { font-size: 8.5pt; color: #4b5563; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>What is the open-source world doing?</h1>
+<div class="subtitle">An end-to-end batch data pipeline over GH Archive: ingestion, data lake, warehouse, transformations and dashboard</div>
+<div class="meta">
+  <b>Course:</b> Data Engineering, final project &nbsp;|&nbsp;
+  <b>Team:</b> [add the names of all group members before submitting] &nbsp;|&nbsp;
+  <b>Repository:</b> [add the GitHub URL before submitting]<br>
+  <b>Dataset:</b> GH Archive, public GitHub events, 2024-01-01 to 2024-01-07 (29.8 million events) &nbsp;|&nbsp;
+  <b>Pipeline type:</b> batch, daily schedule, backfillable
+</div>
+
+<div class="kpi">
+  <div><b>29.8 M</b><span>events processed</span></div>
+  <div><b>7 days</b><span>backfilled via Airflow</span></div>
+  <div><b>6 tasks</b><span>in the orchestrated DAG</span></div>
+  <div><b>21 tests</b><span>dbt data tests, all passing</span></div>
+  <div><b>4 tiles</b><span>on the dashboard</span></div>
+</div>
+
+<h2>1. Problem statement and motivation</h2>
+<p>GitHub is where most open-source software is written and discussed. Every push, pull request, star, fork and issue is a public <em>event</em>, and together these events show how developers work: how much they work, on what, and when. This is useful to maintainers, companies that depend on open source, and researchers, but the raw data is hard to use directly: it is published as one compressed JSON file per hour, with a different structure for every event type.</p>
+<p>The goal of this project is to turn that raw stream into <b>analytics-ready data</b> and a dashboard that answers three concrete questions:</p>
+<ol>
+  <li><b>How does activity change over time?</b> (day by day, weekday versus weekend)</li>
+  <li><b>Which event types and which repositories dominate?</b></li>
+  <li><b>When is the community most active during the day?</b></li>
+</ol>
+<p>The engineering challenge is as important as the analysis: the pipeline must be <b>repeatable</b> (one command starts it), <b>scheduled and backfillable</b> (history can be loaded day by day), <b>tested</b> (bad data is caught before it reaches the dashboard) and small enough to run on a single 8 GB laptop.</p>
+
+<h2>2. Dataset</h2>
+<p><b>GH Archive</b> (gharchive.org) records the public GitHub event timeline and publishes it as one gzip-compressed, newline-delimited JSON file per hour, at <code>https://data.gharchive.org/YYYY-MM-DD-H.json.gz</code> (hour 0 to 23, without zero padding). It needs no account or API key.</p>
+<table>
+  <tr><th>Property</th><th>Value</th></tr>
+  <tr><td>Period loaded</td><td>2024-01-01 to 2024-01-07 (7 days x 24 hourly files = 168 files)</td></tr>
+  <tr><td>Size</td><td>about 75 MB compressed per hour; about 12.5 GB of raw files in total; 29,804,343 events</td></tr>
+  <tr><td>Structure</td><td>one JSON object per event: <code>id</code>, <code>type</code>, <code>actor</code>, <code>repo</code>, <code>payload</code>, <code>created_at</code>, <code>public</code></td></tr>
+  <tr><td>Event types</td><td>15 types in our data (PushEvent, CreateEvent, PullRequestEvent, WatchEvent = star, ForkEvent, ...)</td></tr>
+  <tr><td>Entities</td><td>2.9 million distinct repositories and 2.0 million distinct accounts in the week</td></tr>
+</table>
+<p><b>Data characteristics that shaped the design.</b> (1) The <code>payload</code> field has a different shape per event type and makes up most of the bytes, so we keep only four small fields we need. (2) The same event can appear in more than one hourly file, so staging deduplicates on <code>event_id</code> (40 duplicate or incomplete rows were removed out of 29.8 million). (3) A significant share of the events come from automation (bots, CI), which affects interpretation and is quantified in Section 6. The data contains public usernames and repository names; the dashboard only shows aggregate counts and public repository names.</p>
+
+<h2>3. Architecture overview</h2>
+<p>Figure 1 shows the pipeline. A daily Airflow DAG downloads the hourly files, stores them untouched in a data lake (MinIO), converts them to Parquet, loads them into a DuckDB warehouse, builds tested tables with dbt, and finally publishes three small aggregate tables to Postgres, which Metabase reads for the dashboard. All components run in Docker Compose on one machine.</p>
+<figure>
+  <img src="architecture.svg" alt="Architecture diagram">
+  <figcaption>Figure 1. Architecture: the six DAG tasks and the storage layers they write to.</figcaption>
+</figure>
+<h3>Data flow in one sentence per step</h3>
+<ol>
+  <li><b>ingest:</b> download <code>YYYY-MM-DD-H.json.gz</code> and upload it unchanged to <code>raw/year=/month=/day=/</code> in MinIO.</li>
+  <li><b>to_parquet:</b> read the raw file, keep the needed fields, drop invalid rows and write zstd-compressed Parquet to <code>processed/</code>.</li>
+  <li><b>load_duckdb:</b> load the day's Parquet files into the warehouse table <code>raw.events</code>.</li>
+  <li><b>dbt_run:</b> build staging, dimensions, fact and marts (Figure 2).</li>
+  <li><b>dbt_test:</b> run 21 data tests; a failure stops the run before bad data is published.</li>
+  <li><b>export_marts:</b> copy the three marts to Postgres, from where Metabase serves the dashboard.</li>
+</ol>
+
+<h2>4. Design choices and justification</h2>
+<p>Every tool was chosen because it fits this use case. We deliberately avoided Kafka, Spark and a cloud warehouse: the data (about 30 million rows) fits on one machine, the pipeline is batch, and each extra tool would add cost and failure modes without adding value.</p>
+<table>
+  <tr><th style="width:17%">Tool</th><th style="width:27%">Purpose</th><th>Why we chose it (and what we rejected)</th></tr>
+  <tr><td>Docker Compose + Makefile</td><td>Run the whole stack</td><td>Reproducibility: the same command starts the same stack everywhere. <code>make up / sample / run / down</code> hides the details.</td></tr>
+  <tr><td>Apache Airflow</td><td>Orchestration</td><td>Scheduling, retries, task dependencies and, most importantly, <b>backfills</b> for loading history. A cron script would give none of these.</td></tr>
+  <tr><td>MinIO</td><td>Data lake (S3 API)</td><td>S3-compatible object storage with no cloud cost. The raw zone is immutable, so any later step can be re-run from the source of truth.</td></tr>
+  <tr><td>Parquet (zstd)</td><td>Processed file format</td><td>Columnar and compressed: an hourly file shrinks from 74.5 MB (gzipped JSON) to 3.0 MB, about 25 times smaller, and DuckDB reads it directly. CSV would be larger and untyped.</td></tr>
+  <tr><td>DuckDB</td><td>Analytical warehouse</td><td>Embedded columnar engine: no server to run, fast aggregation over tens of millions of rows within 8 GB of RAM. Chosen over BigQuery to avoid cost and cloud setup while keeping columnar analytics; over Postgres because column stores are far faster for aggregation.</td></tr>
+  <tr><td>dbt (dbt-duckdb)</td><td>Transformations</td><td>Modular SQL with dependency graph, tests and documentation. Replaces ad hoc scripts with reviewable, tested models.</td></tr>
+  <tr><td>Postgres</td><td>Serving layer for BI</td><td>See decision 3 below.</td></tr>
+  <tr><td>Metabase</td><td>Dashboard</td><td>Quick to run in Docker, supports filters, and its dashboards can be created through an API (our setup is code, not clicks).</td></tr>
+</table>
+
+<h3>Key design decisions</h3>
+<ol>
+  <li><b>Immutable raw zone plus a processed zone.</b> We keep the original JSON untouched and derive Parquet from it. If a transformation is wrong we reprocess without downloading again. Partitioning by <code>year=/month=/day=</code> makes the layout compatible with Spark, Athena or DuckDB partition pruning.</li>
+  <li><b>Keep only needed payload fields.</b> The payload is large and varies per event type. We keep <code>action</code>, <code>ref</code>, <code>ref_type</code> and the commit count, which cover our questions. This cuts storage and complexity; the trade-off is that questions about, for example, pull-request contents would need the raw files.</li>
+  <li><b>Postgres as a serving layer instead of connecting Metabase to DuckDB.</b> Metabase cannot read DuckDB natively; it needs an unvetted community driver that must match the Metabase version. DuckDB also allows only one writer, so an open dashboard could block pipeline runs. The marts are tiny aggregates (a few thousand rows), so after each run we copy them to Postgres. DuckDB stays the warehouse; Postgres only serves BI.</li>
+  <li><b>Idempotent steps.</b> Object keys come from date and hour, loads delete-then-insert per source file, and marts are rebuilt. Retries, re-runs and backfills never create duplicates.</li>
+  <li><b>One DAG run per day, one writer at a time.</b> <code>max_active_runs=1</code> because DuckDB has a single writer. Each Python task loops over the day's hours; a per-hour dynamic task mapping was tried first but Airflow's <code>backfill</code> command deadlocked on mapped tasks (Section 7).</li>
+  <li><b>Marts shaped like the dashboard tiles.</b> Each tile reads a small pre-aggregated table, so every chart responds instantly and all tiles share one date filter.</li>
+</ol>
+
+<h2>5. Implementation details</h2>
+<h3>5.1 Ingestion and the data lake</h3>
+<p><code>ingestion/ingest.py</code> streams each hourly file to disk (never into memory), retries up to three times with back-off, checks the downloaded size against <code>Content-Length</code>, and uploads to <code>raw/year=YYYY/month=MM/day=DD/</code>. The bucket is created on first use. <code>processing/to_parquet.py</code> uses DuckDB with a 1 GB memory cap to read the JSON with an explicit schema (so unneeded payload fields are never materialised), filters rows missing an id, type or timestamp, and writes zstd Parquet. One hour of about 154,000 events converts in a few seconds.</p>
+
+<h3>5.2 Orchestration</h3>
+<p>The DAG <code>gharchive_pipeline</code> runs daily; the logical date of each run is the day being loaded. It is created paused so nothing downloads by surprise, history is loaded with <code>airflow dags backfill</code> (<code>make run</code>), and an Airflow Variable (<code>gharchive_hours</code>) selects which hours to load, which allowed a 3-hour smoke test (<code>make sample</code>) before the full 7-day run. Each task retries twice.</p>
+<pre>ingest() &gt;&gt; to_parquet() &gt;&gt; load_duckdb() &gt;&gt; dbt_run &gt;&gt; dbt_test &gt;&gt; export_marts()</pre>
+
+<h3>5.3 Warehouse and transformations (dbt)</h3>
+<figure>
+  <img src="warehouse_model.svg" alt="Warehouse model">
+  <figcaption>Figure 2. Warehouse layers: raw, staging, a star schema (three dimensions and one fact), and three marts that feed the four dashboard tiles.</figcaption>
+</figure>
+<table>
+  <tr><th style="width:21%">Model</th><th style="width:21%">Grain</th><th>Design rationale</th></tr>
+  <tr><td><code>stg_events</code></td><td>one row per event</td><td>Deduplicates on <code>event_id</code> and removes rows without actor or repository, so every downstream model can trust the keys.</td></tr>
+  <tr><td><code>dim_event_type</code></td><td>one per event type (15)</td><td>Adds a business category (Code, Collaboration, Popularity, Other) for grouping.</td></tr>
+  <tr><td><code>dim_repo</code></td><td>one per repository (2.9 M)</td><td>Keeps the latest name, because repositories get renamed, plus owner and first-seen time.</td></tr>
+  <tr><td><code>dim_actor</code></td><td>one per account (2.0 M)</td><td>Latest login and a bot flag (login ends in <code>[bot]</code>).</td></tr>
+  <tr><td><code>fct_events</code></td><td>one row per event (29.8 M)</td><td>Narrow fact table with keys and measures, physically ordered by date and hour so date filters skip data (DuckDB tables cannot be partitioned).</td></tr>
+  <tr><td><code>daily_event_counts</code></td><td>date x event type</td><td>Feeds "share by type" and "events per day".</td></tr>
+  <tr><td><code>hourly_activity</code></td><td>date x hour</td><td>Feeds "activity by hour"; also stores distinct active accounts.</td></tr>
+  <tr><td><code>top_repos</code></td><td>date x repository (top 200 per day)</td><td>Feeds "top 10 repositories". It keeps 200 per day to stay small, which makes a multi-day top 10 an approximation (Section 8).</td></tr>
+</table>
+<p>A star schema with pre-aggregated marts was chosen because the dimensions and fact stay reusable for new questions, while the marts make the dashboard fast. A representative model (the memory-friendly <code>top_repos</code> mart) aggregates on narrow keys first and joins the wide name column last:</p>
+<pre>with daily as (
+    select event_date, repo_id, count(*) as event_count
+    from {{ ref('fct_events') }}
+    group by 1, 2
+    qualify row_number() over (partition by event_date order by count(*) desc) &lt;= 200
+)
+select d.event_date, d.repo_id, r.repo_name, d.event_count
+from daily d join {{ ref('dim_repo') }} r using (repo_id)</pre>
+<p><b>Data quality.</b> 21 dbt tests run on every DAG run: <code>not_null</code> and <code>unique</code> on all keys; <code>relationships</code> from the fact to each dimension (no orphan events); and <code>accepted_values</code> for the event types (severity <em>warn</em>, so a new GitHub event type does not stop the pipeline) and for hours 0 to 23. All 21 pass.</p>
+
+<h3>5.4 Serving layer and dashboard as code</h3>
+<p><code>processing/export_marts.py</code> copies the three marts (105, 168 and 1,400 rows) to a Postgres database <code>analytics</code>, rebuilding them on each run. <code>dashboard/setup_metabase.py</code> creates the Metabase connection, the four questions and the dashboard with a date filter through Metabase's API, so the dashboard is reproducible from code on a fresh machine; its definition is also exported to <code>dashboard/metabase_export.json</code>.</p>
+
+<h3>5.5 Reproducibility</h3>
+<p>Image and package versions are pinned (Airflow 2.10.5, dbt-core 1.8.9, dbt-duckdb 1.8.4, DuckDB 1.1.3, Postgres 16.4, Metabase 0.50.36; the MinIO image is pinned by digest). Containers have memory limits so the stack fits an 8 GB laptop. A new user runs <code>make up</code>, then <code>make sample</code> for a 1 to 2 minute smoke test, or <code>make run</code> for the full 7 days (about 5 minutes per day), then <code>make dashboard</code>. The README gives expected output for every step.</p>
+
+<h2>6. Results and insights from the dashboard</h2>
+<p>The dashboard (Figure 3) has four tiles with titles, axis labels and descriptions, and a <b>Date</b> filter connected to all of them. Figure 4 shows the same dashboard filtered to 3 to 5 January: the total in the donut (14,303,893) equals the sum of the three daily bars (4,814,697 + 4,743,664 + 4,745,532), which confirms the filter is wired end to end.</p>
+<figure>
+  <img src="../dashboard/screenshots/dashboard_full_range.jpg" alt="Dashboard, full range" style="width:80%">
+  <figcaption>Figure 3. The Metabase dashboard over the full week (29,804,303 events after deduplication).</figcaption>
+</figure>
+<figure>
+  <img src="../dashboard/screenshots/dashboard_filtered_jan3-5.jpg" alt="Dashboard, filtered" style="width:80%">
+  <figcaption>Figure 4. The same dashboard with the Date filter set to 3 to 5 January 2024.</figcaption>
+</figure>
+
+<h3>Insights</h3>
+<ol>
+  <li><b>Code pushes dominate.</b> PushEvent is 66.9% of all events (19.9 M), followed by CreateEvent 10.4%, PullRequestEvent 5.6%, WatchEvent (stars) 4.3% and IssueCommentEvent 3.8%. By category, 79.7% of activity is "Code", 13.9% "Collaboration" (pull requests, issues, reviews), and only 5.2% "Popularity" (stars and forks).</li>
+  <li><b>Activity follows the working week.</b> Mid-week days reach 4.7 to 4.8 million events (Wednesday to Friday), while Saturday 6 January drops to 3.35 million, about 30% lower. New Year's Day (Monday) is also lower at 3.88 million, consistent with a holiday.</li>
+  <li><b>Daily rhythm in UTC.</b> The quietest hours are 03:00 to 05:00 UTC (about 1.03 million events per hour over the week); activity climbs through the European morning and stays high through the American working day, tapering after 20:00 UTC.</li>
+  <li><b>The 12:00 UTC spike is automation, not people.</b> Hour 12 is the overall peak (1.65 million events), a clear jump from 1.26 million at 11:00. Investigating with the warehouse shows that bots account for 36.4% of events in that hour (versus 13.8 to 22% in neighbouring hours), and <code>github-actions[bot]</code> alone produces 529,551 events at 12:00 UTC, which is consistent with scheduled workflows firing at noon. The hour with the most <em>distinct accounts</em> is 14:00 UTC (305,845), so human activity peaks about two hours later than raw event volume suggests.</li>
+  <li><b>A small number of accounts generate a large share of events.</b> Only 2,039 accounts (0.10%) carry the <code>[bot]</code> suffix, yet they produce 5.8 million events (19.5%). <code>github-actions[bot]</code> alone makes up 13.4% of all events (4.0 million), and <code>dependabot[bot]</code> adds 0.6 million.</li>
+  <li><b>"Most active repositories" are mostly automated or personal.</b> The top ten repositories each have 140,000 to 400,000 events in the week (e.g. <code>lu146enza/Repo9</code>, 400,951 events), and several belong to the same owner whose account alone generated 1.5 million events (5.0% of all). These are not popular open-source projects but repositories receiving very frequent automated pushes. A useful "activity" ranking therefore needs bot and spam filtering (Section 8).</li>
+</ol>
+<div class="callout"><b>Takeaway:</b> raw event counts overstate human activity. The pipeline made this visible because the marts keep the dimensions (actor, event type, hour) needed to drill into an anomaly: the 12:00 UTC spike was traced to its cause with two SQL queries.</div>
+
+<h2>7. Challenges and lessons learned</h2>
+<table>
+  <tr><th style="width:30%">Challenge</th><th style="width:36%">What happened</th><th>Lesson</th></tr>
+  <tr><td>Container image no longer available</td><td>The pinned official MinIO image tag did not exist: MinIO no longer publishes official images on Docker Hub or Quay.</td><td>Verify every pinned tag against the registry. We switched to a maintained build, pinned by digest.</td></tr>
+  <tr><td>Backfill deadlock with mapped tasks</td><td>Our first DAG used one dynamically mapped task per hour. <code>airflow dags backfill</code> deadlocked on it in Airflow 2.10.</td><td>Test the exact operational path (backfill), not just the DAG graph. Each task now loops over the hours; steps are idempotent so retries remain safe.</td></tr>
+  <tr><td>Out-of-memory at scale</td><td>A 3-hour smoke test passed, but on day 3 a DuckDB aggregation ran out of memory and the container was killed (the warehouse file was already 1.7 GB).</td><td>Size memory for the final data volume. We aggregated on narrow keys before joining wide columns, removed an expensive <code>count(distinct)</code>, ran dbt on one thread and raised the container limit.</td></tr>
+  <tr><td>Single-writer warehouse versus BI</td><td>DuckDB allows one writer, and Metabase has no native DuckDB support.</td><td>Separate the analytical store from the serving store (Postgres for three small marts).</td></tr>
+  <tr><td>Environment differences</td><td>Commands failed when run from the wrong folder, with Docker stopped, or without a <code>.env</code> file.</td><td>Make setup defensive (<code>make up</code> creates <code>.env</code>) and document failure symptoms in the README troubleshooting table.</td></tr>
+</table>
+<p>Overall lessons: start with a small smoke test and then scale; make every step idempotent; keep raw data immutable; and always test from a clean state, because most failures came from the environment, not the code.</p>
+
+<h2>8. Discussion and conclusion</h2>
+<h3>Limitations</h3>
+<ul>
+  <li><b>Bots are only detected by name.</b> The flag uses the <code>[bot]</code> suffix; automation by ordinary user accounts (such as the high-volume personal repositories above) is not identified, so the "top repositories" tile is noisy.</li>
+  <li><b>Top-10 is approximate over ranges.</b> <code>top_repos</code> keeps each day's top 200 repositories, so a multi-day ranking can miss a repository that is just outside the daily top 200 on some days.</li>
+  <li><b>Storage overhead.</b> Raw, staging and fact tables each hold a copy of the events, making the DuckDB file about 4.6 GB for 7 days (MinIO holds about 13 GB, mostly raw files). dbt rebuilds all tables on each run.</li>
+  <li><b>Scope.</b> One week of data and UTC time only; we cannot yet say whether the weekly pattern is stable across seasons, and local-time analysis by region is not possible because GH Archive has no location field.</li>
+  <li><b>Security.</b> Default credentials in <code>.env.example</code> are for local use only.</li>
+</ul>
+<h3>Possible extensions</h3>
+<ul>
+  <li>Filter bots and suspected spam (for example by event-rate thresholds) to produce a human-centred activity ranking.</li>
+  <li>Use dbt <em>incremental</em> models so each run processes only the new day instead of rebuilding everything.</li>
+  <li>Move to a cloud object store and warehouse (S3/GCS plus BigQuery) by changing the connection settings, and add alerting for failed runs.</li>
+  <li>Enrich with more payload fields (pull-request merge time, languages) and extend the load window to months.</li>
+</ul>
+<h3>Conclusion</h3>
+<p>We built a complete, reproducible batch pipeline: scheduled and backfillable ingestion into an object-store data lake, Parquet processing, a DuckDB warehouse with a tested star schema and purpose-built marts, and a dashboard with a working date filter. Each tool was chosen for a reason that we can state, and the main trade-offs (a Postgres serving layer, looping tasks instead of mapped tasks, aggregating on narrow keys) came from problems we actually hit and fixed. The analysis already shows its value: it revealed that automation drives a fifth of GitHub's public events, that the noon-UTC peak is a scheduling artefact, and that human activity follows the working week.</p>
+
+<h2>Appendix: how to run</h2>
+<pre>git clone &lt;repository&gt; &amp;&amp; cd &lt;repository&gt;
+make up          # build and start Postgres, MinIO, Airflow, Metabase (first build about 5 minutes)
+make sample      # smoke test: hours 0-2 of 2024-01-01 through the whole DAG
+make run         # full backfill: 2024-01-01 .. 2024-01-07, all 24 hours (about 5 minutes per day)
+make check       # list loaded dates and event counts
+make dashboard   # create the Metabase dashboard (prints its URL)
+make down        # stop (make clean also deletes all data)</pre>
+<p>Airflow: http://localhost:8080, MinIO console: http://localhost:9001, Metabase: http://localhost:3000. Logins are listed in <code>.env.example</code>. The README contains the full instructions, expected output and troubleshooting.</p>
+
+</body>
+</html>

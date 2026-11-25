@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 320" width="910" height="320">
+<style>
+  text { font-family: Helvetica, Arial, sans-serif; fill: #1f2937; }
+  .t { font-size: 13px; font-weight: 600; text-anchor: middle; }
+  .s { font-size: 10.5px; text-anchor: middle; fill: #4b5563; }
+  .h { font-size: 12px; font-weight: 700; fill: #374151; }
+  .l { font-size: 10px; fill: #6b7280; text-anchor: middle; font-style: italic; }
+  .src { fill: #fef3c7; stroke: #d97706; }
+  .task { fill: #dbeafe; stroke: #2563eb; }
+  .store { fill: #dcfce7; stroke: #16a34a; }
+  .inner { fill: #ffffff; stroke: #86efac; }
+  .bi { fill: #fce7f3; stroke: #db2777; }
+  .band { fill: #f8fafc; stroke: #94a3b8; stroke-dasharray: 5 4; }
+  .raw { fill: #f3f4f6; stroke: #6b7280; }
+  .stg { fill: #fef9c3; stroke: #ca8a04; }
+  .dim { fill: #e0e7ff; stroke: #4f46e5; }
+  .fct { fill: #dbeafe; stroke: #2563eb; }
+  .mart { fill: #dcfce7; stroke: #16a34a; }
+  rect { stroke-width: 1.4; }
+  .arrow { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#a); }
+  .dash { stroke: #475569; stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; marker-end: url(#a); }
+</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+<path d="M0,0 L9,4.5 L0,9 z" fill="#475569"/></marker></defs>
+<rect width="910" height="320" fill="white"/><text x="20" y="22" class="h">Warehouse layers (DuckDB, built by dbt)</text><rect x="20" y="140" width="118" height="54" rx="8" class="raw"/><text x="79.0" y="164.0" class="t">raw.events</text><text x="79.0" y="179.0" class="s">29.8 M rows</text><rect x="168" y="140" width="125" height="54" rx="8" class="stg"/><text x="230.5" y="164.0" class="t">stg_events</text><text x="230.5" y="179.0" class="s">dedup, typed</text><rect x="335" y="38" width="150" height="46" rx="8" class="dim"/><text x="410.0" y="58.0" class="t">dim_event_type</text><text x="410.0" y="73.0" class="s">15 types + category</text><rect x="335" y="98" width="150" height="46" rx="8" class="dim"/><text x="410.0" y="118.0" class="t">dim_repo</text><text x="410.0" y="133.0" class="s">2.9 M repositories</text><rect x="335" y="158" width="150" height="46" rx="8" class="dim"/><text x="410.0" y="178.0" class="t">dim_actor</text><text x="410.0" y="193.0" class="s">2.0 M accounts</text><rect x="335" y="232" width="150" height="54" rx="8" class="fct"/><text x="410.0" y="256.0" class="t">fct_events</text><text x="410.0" y="271.0" class="s">one row per event</text><rect x="540" y="54" width="150" height="46" rx="8" class="mart"/><text x="615.0" y="74.0" class="t">daily_event_counts</text><text x="615.0" y="89.0" class="s">date x event type</text><rect x="540" y="134" width="150" height="46" rx="8" class="mart"/><text x="615.0" y="154.0" class="t">hourly_activity</text><text x="615.0" y="169.0" class="s">date x hour</text><rect x="540" y="214" width="150" height="46" rx="8" class="mart"/><text x="615.0" y="234.0" class="t">top_repos</text><text x="615.0" y="249.0" class="s">date x repo (top 200)</text><rect x="740" y="40" width="150" height="40" rx="8" class="bi"/><text x="815.0" y="64.0" class="t">Share of events by type</text><rect x="740" y="88" width="150" height="40" rx="8" class="bi"/><text x="815.0" y="112.0" class="t">Events per day</text><rect x="740" y="150" width="150" height="40" rx="8" class="bi"/><text x="815.0" y="174.0" class="t">Activity by hour (UTC)</text><rect x="740" y="224" width="150" height="40" rx="8" class="bi"/><text x="815.0" y="248.0" class="t">Top 10 repositories</text><path d="M138,167 L168,167" class="arrow"/><path d="M293,167 L335,61" class="arrow"/><path d="M293,167 L335,121" class="arrow"/><path d="M293,167 L335,181" class="arrow"/><path d="M293,167 L335,259" class="arrow"/><path d="M485,61 L540,70" class="arrow"/><path d="M485,121 L540,235" class="arrow"/><path d="M485,250 L540,82" class="arrow"/><path d="M485,259 L540,157" class="arrow"/><path d="M485,270 L540,240" class="arrow"/><path d="M690,70 L740,60" class="arrow"/><path d="M690,70 L740,108" class="arrow"/><path d="M690,157 L740,170" class="arrow"/><path d="M690,237 L740,244" class="arrow"/><text x="78" y="212" class="l">load_duckdb</text><text x="230" y="212" class="l">dbt staging</text><text x="410" y="306" class="l">dbt core</text><text x="615" y="280" class="l">dbt marts</text><text x="815" y="284" class="l">Metabase</text></svg>

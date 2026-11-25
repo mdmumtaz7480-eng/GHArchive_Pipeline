@@ -1,0 +1,12 @@
+gharchive:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH') }}"
+      schema: main
+      threads: 1          # one model at a time: keeps peak memory low on an 8 GB laptop
+      settings:
+        memory_limit: "1500MB"
+        threads: 2
+        temp_directory: "/tmp/duckdb_spill"

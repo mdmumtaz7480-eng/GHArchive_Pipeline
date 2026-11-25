@@ -1,0 +1,128 @@
+{
+  "dashboard": {
+    "name": "GH Archive: What is the open-source world doing?",
+    "description": "Batch pipeline over GH Archive hourly GitHub events. Use the date filter to narrow the range.",
+    "parameters": [
+      {
+        "id": "date",
+        "name": "Date",
+        "slug": "date",
+        "type": "date/range"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "name": "Events per day",
+      "description": "Total public GitHub events per day. Shows how overall activity changes over time (weekday vs weekend rhythm).",
+      "display": "bar",
+      "query": {
+        "source-table": 9,
+        "aggregation": [
+          [
+            "sum",
+            [
+              "field",
+              73,
+              null
+            ]
+          ]
+        ],
+        "breakout": [
+          [
+            "field",
+            74,
+            {
+              "temporal-unit": "day"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Activity by hour of day (UTC)",
+      "description": "Events by hour of day in UTC. Reveals when the community is most active (peak working hours across time zones).",
+      "display": "bar",
+      "query": {
+        "source-table": 11,
+        "aggregation": [
+          [
+            "sum",
+            [
+              "field",
+              79,
+              null
+            ]
+          ]
+        ],
+        "breakout": [
+          [
+            "field",
+            77,
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Share of events by type",
+      "description": "How GitHub activity splits across event types in the selected dates. PushEvent (code pushes) usually dominates; WatchEvent is a star, ForkEvent a fork.",
+      "display": "pie",
+      "query": {
+        "source-table": 9,
+        "aggregation": [
+          [
+            "sum",
+            [
+              "field",
+              73,
+              null
+            ]
+          ]
+        ],
+        "breakout": [
+          [
+            "field",
+            75,
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Top 10 most active repositories",
+      "description": "The ten repositories with the most events in the selected dates (each day's top 200 repos are kept in the mart).",
+      "display": "bar",
+      "query": {
+        "source-table": 10,
+        "aggregation": [
+          [
+            "sum",
+            [
+              "field",
+              82,
+              null
+            ]
+          ]
+        ],
+        "breakout": [
+          [
+            "field",
+            81,
+            null
+          ]
+        ],
+        "order-by": [
+          [
+            "desc",
+            [
+              "aggregation",
+              0
+            ]
+          ]
+        ],
+        "limit": 10
+      }
+    }
+  ]
+}

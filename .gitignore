@@ -1,0 +1,12 @@
+.env
+warehouse/*.duckdb
+warehouse/*.wal
+__pycache__/
+*.pyc
+logs/
+dbt_project/target/
+dbt_project/logs/
+.DS_Store
+
+# dbt per-machine id
+dbt_project/.user.yml
