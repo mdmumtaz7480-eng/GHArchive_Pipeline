@@ -1,4 +1,10 @@
-# Presentation (source files)
+# Presentation
+
+**`GHArchive_Presentation.pptx`** is the ready-to-present PowerPoint export (16 slides with speaker notes,
+"Basic fonts" option: Arial and Courier New, so it looks the same on any computer). The rest of this
+folder is the source it was built from.
+
+## Source files
 
 Source of the 16-slide final presentation, kept here so both team members can see and version it.
 The deck itself was built as a Claude "Slides" artifact (16:9, 1920x1080); speaker notes are inside
