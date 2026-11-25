@@ -134,7 +134,7 @@ The sum is a little over 15 minutes if the demo runs long. If you are short on t
 
 ## 5. Do before you present
 
-- [ ] Fill in the **team names and date** on the cover slide, and the **team names and GitHub URL** in `report/report.html` (then regenerate the PDF; the command is in the previous message).
+- [x] Team names and repo URL are filled in (cover slide, report, README).
 - [ ] **Test on a clean clone:** clone the repository into a new folder and follow the README (`make up`, `make sample`, `make check`, `make dashboard`). Fix anything that differs from the README.
 - [ ] Each member says the architecture and the tool justifications aloud once, without notes.
 - [ ] Run the live demo once end to end, with a timer.
