@@ -4,6 +4,10 @@
 "Basic fonts" option: Arial and Courier New, so it looks the same on any computer). The rest of this
 folder is the source it was built from.
 
+> **Known issue:** in `GHArchive_Presentation.pptx` the table on slide 5 ("Each tool earns its place") is slightly
+> too tall in PowerPoint: the last row wraps and touches the footer. The slide is already fixed in `slides/tools.html`
+> and in the Slides deck; re-export the PowerPoint from the deck (Share, Export, PowerPoint, Basic fonts) to get the fix.
+
 ## Source files
 
 Source of the 16-slide final presentation, kept here so both team members can see and version it.
