@@ -41,7 +41,7 @@
 <div class="meta">
   <b>Course:</b> Data Engineering, final project &nbsp;|&nbsp;
   <b>Team:</b> [add the names of all group members before submitting] &nbsp;|&nbsp;
-  <b>Repository:</b> [add the GitHub URL before submitting]<br>
+  <b>Repository:</b> https://github.com/mdmumtaz7480-eng/GHArchive_Pipeline<br>
   <b>Dataset:</b> GH Archive, public GitHub events, 2024-01-01 to 2024-01-07 (29.8 million events) &nbsp;|&nbsp;
   <b>Pipeline type:</b> batch, daily schedule, backfillable
 </div>
@@ -210,7 +210,7 @@ from daily d join {{ ref('dim_repo') }} r using (repo_id)</pre>
 <p>We built a complete, reproducible batch pipeline: scheduled and backfillable ingestion into an object-store data lake, Parquet processing, a DuckDB warehouse with a tested star schema and purpose-built marts, and a dashboard with a working date filter. Each tool was chosen for a reason that we can state, and the main trade-offs (a Postgres serving layer, looping tasks instead of mapped tasks, aggregating on narrow keys) came from problems we actually hit and fixed. The analysis already shows its value: it revealed that automation drives a fifth of GitHub's public events, that the noon-UTC peak is a scheduling artefact, and that human activity follows the working week.</p>
 
 <h2>Appendix: how to run</h2>
-<pre>git clone &lt;repository&gt; &amp;&amp; cd &lt;repository&gt;
+<pre>git clone https://github.com/mdmumtaz7480-eng/GHArchive_Pipeline.git &amp;&amp; cd GHArchive_Pipeline
 make up          # build and start Postgres, MinIO, Airflow, Metabase (first build about 5 minutes)
 make sample      # smoke test: hours 0-2 of 2024-01-01 through the whole DAG
 make run         # full backfill: 2024-01-01 .. 2024-01-07, all 24 hours (about 5 minutes per day)

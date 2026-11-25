@@ -154,7 +154,7 @@ Screenshots: [`dashboard/screenshots/`](dashboard/screenshots/). Definition expo
 ## 7. Quick start
 
 ```bash
-git clone <this repository> && cd <repository folder>
+git clone https://github.com/mdmumtaz7480-eng/GHArchive_Pipeline.git && cd GHArchive_Pipeline
 make up          # builds and starts everything (first build ~5 min)
 make ps          # wait until services are Up / healthy
 ```
