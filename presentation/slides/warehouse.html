@@ -1,0 +1,12 @@
+<section id="warehouse" class="alt">
+<p class="eyebrow">WAREHOUSE</p>
+<h2>A star schema, plus one mart per dashboard tile</h2>
+<div style="display:flex;justify-content:center;margin-bottom:28px">
+<img class="shot" src="/_blob/9cef8d2cdec35fe8c355a08ccded0706" alt="Warehouse lineage: raw.events to stg_events, then dim_event_type, dim_repo, dim_actor and fct_events, then the marts daily_event_counts, hourly_activity and top_repos, then the four dashboard tiles" width="1500" height="527" style="object-fit:contain">
+</div>
+<div class="row" style="gap:48px">
+<p style="flex:1;margin:0;font-size:28px"><b>Facts and dimensions</b> stay reusable for new questions.</p>
+<p style="flex:1;margin:0;font-size:28px"><b>Marts</b> pre-aggregate exactly what each tile needs, so charts load instantly.</p>
+</div>
+<aside>About 1.5 minutes. Read the diagram left to right. raw.events is exactly what was loaded. stg_events deduplicates on event_id and removes rows without actor or repository. The core layer is a star schema: dim_event_type (15 types with a category), dim_repo (latest name, because repositories get renamed), dim_actor (latest login plus a bot flag) and fct_events, one row per event, physically sorted by date and hour because DuckDB tables cannot be partitioned. Three marts feed the four tiles: daily_event_counts, hourly_activity and top_repos. Honest limitation to mention if asked: top_repos keeps only the top 200 repositories per day, so a multi-day top 10 is approximate.</aside>
+</section>

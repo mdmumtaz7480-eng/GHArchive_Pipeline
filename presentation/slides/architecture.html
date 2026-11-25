@@ -1,0 +1,8 @@
+<section id="architecture">
+<p class="eyebrow">ARCHITECTURE</p>
+<h2>One DAG feeds four storage layers</h2>
+<div style="display:flex;justify-content:center">
+<img class="shot" src="/_blob/54eee255560172e74b09434edcefa062" alt="Architecture: GH Archive feeds an Airflow DAG of six tasks (ingest, to_parquet, load_duckdb, dbt_run, dbt_test, export_marts) that write to MinIO, DuckDB and Postgres, which Metabase reads" width="1280" height="643" style="object-fit:contain">
+</div>
+<aside>About 1.5 minutes. Walk left to right. GH Archive hourly files go through six Airflow tasks. ingest writes the untouched JSON to MinIO raw; to_parquet writes cleaned Parquet to MinIO processed; load_duckdb loads it into DuckDB; dbt_run builds staging, core and marts and dbt_test checks them; export_marts copies three tiny aggregate tables to Postgres, which Metabase reads. Everything runs in Docker Compose on one machine. If asked why Postgres is there at all, jump to the tools slide: Metabase cannot read DuckDB natively and DuckDB has one writer.</aside>
+</section>

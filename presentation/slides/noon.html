@@ -1,0 +1,12 @@
+<section id="noon" class="dark">
+<p class="eyebrow">A FINDING</p>
+<h2>The noon peak is automation, not people</h2>
+<div class="stats" style="margin-bottom:40px">
+<div class="stat rise" style="--i:0"><p class="num">1.65 M</p><p class="lab">events at 12:00 UTC, versus 1.26 M an hour earlier</p></div>
+<div class="stat rise" style="--i:1"><p class="num">36.4%</p><p class="lab">of that hour is bots (13.8 to 22% in neighbouring hours)</p></div>
+<div class="stat rise" style="--i:2"><p class="num">14:00</p><p class="lab">UTC is when most distinct accounts are active (305,845)</p></div>
+</div>
+<p class="lead" style="color:#E2E8F0">github-actions[bot] alone made 529,551 events at 12:00 UTC: scheduled workflows firing at noon.</p>
+<p class="small" style="color:#94A3B8;margin-top:12px">Found with two SQL queries over the core tables.</p>
+<aside>About 1 minute. This is the story that shows why the model keeps the dimensions. The activity-by-hour tile peaks at 12:00 UTC with 1.65 million events, a clear jump from 1.26 million at 11:00. Drilling in with the fact table joined to the actor dimension: bots are 36.4 percent of events in that hour, versus 13.8 to 22 percent in neighbouring hours, and github-actions[bot] alone produced 529,551 events at 12:00 UTC, consistent with scheduled workflows set to run at noon. Meanwhile the hour with the most distinct accounts is 14:00 UTC (305,845 across the week), so human activity peaks about two hours later than raw event volume suggests. Say clearly that the cause is our interpretation of the data (consistent with scheduled runs), not something GH Archive states.</aside>
+</section>

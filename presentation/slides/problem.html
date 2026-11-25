@@ -1,0 +1,17 @@
+<section id="problem">
+<p class="eyebrow">THE PROBLEM</p>
+<h2>GitHub events show how developers work</h2>
+<div class="row" style="gap:64px;align-items:flex-start">
+<div class="col" style="width:640px;gap:20px">
+<p class="lead">Every push, pull request, star, fork and issue is a public event.</p>
+<p>The raw feed is one compressed JSON file per hour, with a different shape for every event type. Hard to use directly.</p>
+<p><b>Our goal:</b> raw hourly files, to analytics-ready tables, to a dashboard.</p>
+</div>
+<div class="col" style="width:960px;gap:24px">
+<div class="card blue rise" style="--i:0"><h3>1. Over time</h3><p>How does activity change, day by day and weekday versus weekend?</p></div>
+<div class="card blue rise" style="--i:1"><h3>2. What dominates</h3><p>Which event types and which repositories?</p></div>
+<div class="card blue rise" style="--i:2"><h3>3. When</h3><p>At what hours of the day is the community most active?</p></div>
+</div>
+</div>
+<aside>About 1 minute. Motivation: GitHub is where most open-source software is written, and events are a window into that. Three concrete questions drive everything. Stress that the engineering matters as much as the analysis: the pipeline must be repeatable, scheduled and backfillable, tested, and small enough for a laptop. Likely question: why this dataset? Answer: public, large enough to need real engineering (about 30 million events a week), no API key, and the structure is messy in realistic ways.</aside>
+</section>

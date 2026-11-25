@@ -1,0 +1,21 @@
+<section id="future" class="alt">
+<p class="eyebrow">LIMITATIONS AND NEXT STEPS</p>
+<h2>What we would do next</h2>
+<div class="cards">
+<div class="card"><h3>Limitations</h3>
+<ul style="font-size:28px">
+<li>Bots are detected by name only, so the top-10 repositories tile is noisy.</li>
+<li>Top 10 over a range is approximate: we keep each day's top 200.</li>
+<li>The warehouse holds three copies of the events (4.6 GB for 7 days).</li>
+<li>One week of data, UTC only.</li>
+</ul></div>
+<div class="card blue"><h3>Extensions</h3>
+<ul style="font-size:28px">
+<li>Filter bots and spam for a human-centred ranking.</li>
+<li>dbt incremental models: process only the new day.</li>
+<li>Cloud storage and warehouse (S3 or GCS plus BigQuery).</li>
+<li>Alerting on failed runs; richer payload fields.</li>
+</ul></div>
+</div>
+<aside>About 45 seconds. Limitations first, honestly: the bot flag only catches accounts with the bot suffix, so automation by ordinary accounts (such as the very high-volume personal repositories in the top-10 tile) is not identified; top_repos keeps only 200 repositories per day; raw, staging and fact tables each hold a copy of the events, making the DuckDB file about 4.6 GB; and one week of data cannot show seasonal patterns. Extensions: a spam and bot filter, dbt incremental models so each run only processes the new day, a cloud object store and warehouse by changing connection settings, and alerting.</aside>
+</section>
