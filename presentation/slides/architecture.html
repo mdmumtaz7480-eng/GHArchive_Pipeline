@@ -1,8 +1,22 @@
 <section id="architecture">
 <p class="eyebrow">ARCHITECTURE</p>
 <h2>One DAG feeds four storage layers</h2>
-<div style="display:flex;justify-content:center">
-<img class="shot" src="/_blob/54eee255560172e74b09434edcefa062" alt="Architecture: GH Archive feeds an Airflow DAG of six tasks (ingest, to_parquet, load_duckdb, dbt_run, dbt_test, export_marts) that write to MinIO, DuckDB and Postgres, which Metabase reads" width="1280" height="643" style="object-fit:contain">
+<p class="colhead" style="text-align:left">AIRFLOW DAG · RUNS ONCE PER DAY</p>
+<div class="row" style="gap:12px;align-items:center;margin-bottom:28px">
+<div class="node" style="width:200px;min-height:150px;background:#FEF3C7;border-color:#FCD34D"><p class="nm">GH Archive</p><p class="sb">hourly files</p></div>
+<x-shape kind="arrow-right" style="width:44px;height:26px;background:#94A3B8"></x-shape>
+<div class="chip" style="min-height:150px"><p class="n" style="font-size:27px">ingest</p><p class="d">download + upload raw</p></div><div class="chip" style="min-height:150px"><p class="n" style="font-size:27px">to_parquet</p><p class="d">clean, compress</p></div><div class="chip" style="min-height:150px"><p class="n" style="font-size:27px">load_duckdb</p><p class="d">load raw.events</p></div><div class="chip" style="min-height:150px"><p class="n" style="font-size:27px">dbt_run</p><p class="d">build models</p></div><div class="chip" style="min-height:150px"><p class="n" style="font-size:27px">dbt_test</p><p class="d">21 data tests</p></div><div class="chip" style="min-height:150px"><p class="n" style="font-size:27px">export_marts</p><p class="d">copy to Postgres</p></div>
 </div>
+<p class="colhead" style="text-align:left">WHERE THE DATA LIVES</p>
+<div class="row" style="gap:12px;align-items:center;margin-bottom:24px">
+<div style="flex:1"><div class="node store" style="min-height:230px"><p class="nm">MinIO data lake</p><p class="sb">raw/ JSON, untouched</p><p class="sb">processed/ Parquet</p><p class="sb">written by ingest, to_parquet</p></div></div>
+<x-shape kind="arrow-right" style="width:44px;height:26px;background:#94A3B8"></x-shape>
+<div style="flex:1"><div class="node store" style="min-height:230px"><p class="nm">DuckDB warehouse</p><p class="sb">raw, staging, core, marts</p><p class="sb">built by load_duckdb, dbt_run</p></div></div>
+<x-shape kind="arrow-right" style="width:44px;height:26px;background:#94A3B8"></x-shape>
+<div style="flex:1"><div class="node store" style="min-height:230px"><p class="nm">Postgres serving layer</p><p class="sb">3 small marts</p><p class="sb">written by export_marts</p></div></div>
+<x-shape kind="arrow-right" style="width:44px;height:26px;background:#94A3B8"></x-shape>
+<div style="flex:1"><div class="node tile" style="min-height:230px"><p class="nm">Metabase dashboard</p><p class="sb">4 tiles + date filter</p><p class="sb">reads Postgres</p></div></div>
+</div>
+<p class="small">Raw files stay untouched in MinIO; only small, aggregated tables reach the dashboard.</p>
 <aside>About 1.5 minutes. Walk left to right. GH Archive hourly files go through six Airflow tasks. ingest writes the untouched JSON to MinIO raw; to_parquet writes cleaned Parquet to MinIO processed; load_duckdb loads it into DuckDB; dbt_run builds staging, core and marts and dbt_test checks them; export_marts copies three tiny aggregate tables to Postgres, which Metabase reads. Everything runs in Docker Compose on one machine. If asked why Postgres is there at all, jump to the tools slide: Metabase cannot read DuckDB natively and DuckDB has one writer.</aside>
 </section>

@@ -1,12 +1,15 @@
 <section id="warehouse" class="alt">
 <p class="eyebrow">WAREHOUSE</p>
 <h2>A star schema, plus one mart per dashboard tile</h2>
-<div style="display:flex;justify-content:center;margin-bottom:28px">
-<img class="shot" src="/_blob/9cef8d2cdec35fe8c355a08ccded0706" alt="Warehouse lineage: raw.events to stg_events, then dim_event_type, dim_repo, dim_actor and fct_events, then the marts daily_event_counts, hourly_activity and top_repos, then the four dashboard tiles" width="1500" height="527" style="object-fit:contain">
+<div class="row" style="gap:12px;align-items:flex-start;margin-bottom:20px">
+<div class="col" style="flex:1;gap:12px;align-items:stretch"><p class="colhead">LOAD AND CLEAN</p><div class="node raw" style=""><p class="nm" style="font-size:32px">raw.events</p><p class="sb">29.8 M rows, as loaded</p></div><div style="display:flex;justify-content:center"><x-shape kind="arrow-down" style="width:26px;height:34px;background:#94A3B8"></x-shape></div><div class="node stg" style=""><p class="nm" style="font-size:32px">stg_events</p><p class="sb">deduplicated, typed</p></div></div>
+<div style="display:flex;margin-top:150px"><x-shape kind="arrow-right" style="width:44px;height:26px;background:#94A3B8"></x-shape></div>
+<div class="col" style="flex:1;gap:12px;align-items:stretch"><p class="colhead">CORE: STAR SCHEMA</p><div class="node dim" style=""><p class="nm" style="font-size:32px">dim_event_type</p><p class="sb">15 types + label</p></div><div class="node dim" style=""><p class="nm" style="font-size:32px">dim_repo</p><p class="sb">2.9 M repositories</p></div><div class="node dim" style=""><p class="nm" style="font-size:32px">dim_actor</p><p class="sb">2.0 M accounts</p></div><div class="node fact" style=""><p class="nm" style="font-size:32px">fct_events</p><p class="sb">one row per event</p></div></div>
+<div style="display:flex;margin-top:150px"><x-shape kind="arrow-right" style="width:44px;height:26px;background:#94A3B8"></x-shape></div>
+<div class="col" style="flex:1;gap:12px;align-items:stretch"><p class="colhead">MARTS</p><div class="node mart" style=""><p class="nm" style="font-size:32px">daily_event_counts</p><p class="sb">date x event type</p></div><div class="node mart" style=""><p class="nm" style="font-size:32px">hourly_activity</p><p class="sb">date x hour</p></div><div class="node mart" style=""><p class="nm" style="font-size:32px">top_repos</p><p class="sb">date x repo, ranked</p></div></div>
+<div style="display:flex;margin-top:150px"><x-shape kind="arrow-right" style="width:44px;height:26px;background:#94A3B8"></x-shape></div>
+<div class="col" style="flex:1;gap:12px;align-items:stretch"><p class="colhead">DASHBOARD TILES</p><div class="node tile" style=""><p class="nm" style="font-size:32px">Share of events by type</p></div><div class="node tile" style=""><p class="nm" style="font-size:32px">Events per day</p></div><div class="node tile" style=""><p class="nm" style="font-size:32px">Top 10 repositories</p></div><div class="node tile" style=""><p class="nm" style="font-size:32px">Activity by hour</p></div></div>
 </div>
-<div class="row" style="gap:48px">
-<p style="flex:1;margin:0;font-size:28px"><b>Facts and dimensions</b> stay reusable for new questions.</p>
-<p style="flex:1;margin:0;font-size:28px"><b>Marts</b> pre-aggregate exactly what each tile needs, so charts load instantly.</p>
-</div>
+<p class="small">Dimensions and the fact feed the marts; each mart feeds the tiles, so charts load instantly.</p>
 <aside>About 1.5 minutes. Read the diagram left to right. raw.events is exactly what was loaded. stg_events deduplicates on event_id and removes rows without actor or repository. The core layer is a star schema: dim_event_type (15 types with a category), dim_repo (latest name, because repositories get renamed), dim_actor (latest login plus a bot flag) and fct_events, one row per event, physically sorted by date and hour because DuckDB tables cannot be partitioned. Three marts feed the four tiles: daily_event_counts, hourly_activity and top_repos. Honest limitation to mention if asked: top_repos keeps only the top 200 repositories per day, so a multi-day top 10 is approximate.</aside>
 </section>

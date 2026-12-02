@@ -1,15 +1,15 @@
 <section id="tests">
 <p class="eyebrow">DATA QUALITY</p>
 <h2>21 dbt tests guard every run</h2>
-<div class="cards" style="margin-bottom:32px">
+<div class="cards" style="margin-bottom:28px">
 <div class="card mint"><h3>Keys</h3><p><b>not_null</b> and <b>unique</b> on every key, including <b>event_id</b> in the fact table.</p></div>
 <div class="card mint"><h3>No orphans</h3><p><b>relationships</b> from every fact to its repo, actor and event-type dimension.</p></div>
 <div class="card mint"><h3>Valid values</h3><p><b>accepted_values</b> for hours 0 to 23 and for event types (warn, not fail).</p></div>
 </div>
 <div class="stats">
-<div class="stat"><p class="num">21 / 21</p><p class="lab">tests pass on the full week</p></div>
-<div class="stat"><p class="num">40</p><p class="lab">rows removed in staging out of 29.8 M (duplicates or missing keys)</p></div>
+<div class="stat"><p class="num" style="font-size:96px">21 / 21</p><p class="lab">tests pass on the full week</p></div>
+<div class="stat"><p class="num" style="font-size:96px">40</p><p class="lab">rows removed in staging out of 29.8 M (duplicates or missing keys)</p></div>
 </div>
-<p class="small" style="margin-top:28px">A failing test stops the DAG before export_marts, so bad data never reaches the dashboard.</p>
+<p class="small" style="margin-top:24px">A failing test stops the DAG before export_marts, so bad data never reaches the dashboard.</p>
 <aside>About 1 minute. The tests run on every DAG run as the dbt_test task. not_null and unique protect the keys; unique on event_id proves deduplication worked. relationships tests make sure no fact points to a missing dimension row. accepted_values checks that hours are 0 to 23, and that event types are known; for event types we set severity to warn so that if GitHub introduces a new event type the pipeline does not break. If asked what happens on failure: dbt_test fails, so export_marts does not run and the dashboard keeps its previous data. Facts: 29,804,343 rows loaded, 29,804,303 after staging, so 40 rows (0.0001 percent) were duplicates or lacked an actor or repository.</aside>
 </section>

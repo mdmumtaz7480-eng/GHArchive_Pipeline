@@ -1,16 +1,20 @@
 <section id="dataset" class="alt">
 <p class="eyebrow">THE DATA</p>
 <h2>GH Archive: every public GitHub event, hourly</h2>
-<div class="stats" style="margin-bottom:40px">
-<div class="stat rise" style="--i:0"><p class="num" style="font-size:72px">29.8 M</p><p class="lab">events loaded</p></div>
-<div class="stat rise" style="--i:1"><p class="num" style="font-size:72px">168</p><p class="lab">hourly files (7 days x 24)</p></div>
-<div class="stat rise" style="--i:2"><p class="num" style="font-size:72px">12.5 GB</p><p class="lab">raw, gzipped JSON</p></div>
-<div class="stat rise" style="--i:3"><p class="num" style="font-size:72px">15</p><p class="lab">event types</p></div>
+<div class="col" style="gap:28px;margin-bottom:28px">
+<div class="stats">
+<div class="stat rise" style="--i:0"><p class="num">29.8 M</p><p class="lab">events loaded</p></div>
+<div class="stat rise" style="--i:1"><p class="num">168</p><p class="lab">hourly files (7 days x 24)</p></div>
 </div>
-<p class="mono" style="margin-bottom:28px">data.gharchive.org/YYYY-MM-DD-H.json.gz</p>
+<div class="stats">
+<div class="stat rise" style="--i:2"><p class="num">12.5 GB</p><p class="lab">raw, gzipped JSON</p></div>
+<div class="stat rise" style="--i:3"><p class="num">15</p><p class="lab">event types</p></div>
+</div>
+</div>
+<p class="mono" style="margin-bottom:20px">data.gharchive.org/YYYY-MM-DD-H.json.gz</p>
 <div class="row" style="gap:48px">
-<p style="flex:1;margin:0"><b>Messy in real ways:</b> the payload differs per event type; the same event can repeat across files.</p>
-<p style="flex:1;margin:0"><b>Period:</b> 1 to 7 January 2024. No account or API key needed.</p>
+<p style="flex:1;margin:0;font-size:32px"><b>Messy in real ways:</b> the payload differs per event type, and the same event can repeat across files.</p>
+<p style="flex:1;margin:0;font-size:32px"><b>Period:</b> 1 to 7 January 2024. No account or API key needed.</p>
 </div>
 <aside>About 1 minute. Facts to remember: files are named with the hour without zero padding; about 75 MB compressed per hour; 168 files in total; 29,804,343 events loaded. Two data characteristics shaped the design: payload varies by type and is most of the bytes, so we keep four fields; duplicates across files, so staging deduplicates (40 rows removed in total). Mention that the data contains public usernames only and the dashboard shows aggregates.</aside>
 </section>

@@ -1,13 +1,16 @@
 <section id="challenges">
 <p class="eyebrow">CHALLENGES AND LESSONS</p>
 <h2>What went wrong, and what we changed</h2>
-<table style="font-size:34px">
-<tr style="background:#1D4ED8"><th style="width:21%">Problem</th><th style="width:43%">What happened</th><th>What we did</th></tr>
-<tr><td><b>Image gone</b></td><td>The pinned MinIO tag did not exist; official images are no longer published</td><td>Maintained build, pinned by digest</td></tr>
-<tr><td><b>Backfill deadlock</b></td><td>Per-hour mapped tasks deadlocked <code>airflow dags backfill</code></td><td>Tasks loop over hours; steps stay idempotent</td></tr>
-<tr><td><b>Out of memory</b></td><td>Day 3: a DuckDB aggregate ran out of memory, container killed</td><td>Aggregate on narrow keys, 1 thread, 3 GB limit</td></tr>
-<tr><td><b>DuckDB vs BI</b></td><td>One writer; no native Metabase driver</td><td>Postgres serving layer for 3 small marts</td></tr>
-</table>
-<p class="lead" style="font-size:36px;margin-top:28px">Lesson: a 3-hour smoke test passed; only the full week exposed the memory problem.</p>
+<div class="col" style="gap:24px">
+<div class="cards">
+<div class="card"><h3 style="font-size:40px">Image gone</h3><p style="font-size:30px">The pinned MinIO tag did not exist: official images are no longer published.</p><p style="font-size:30px;margin-top:10px"><b style="color:#1D4ED8">Fix:</b> maintained build, pinned by digest.</p></div>
+<div class="card"><h3 style="font-size:40px">Backfill deadlock</h3><p style="font-size:30px">Per-hour mapped tasks deadlocked the backfill command.</p><p style="font-size:30px;margin-top:10px"><b style="color:#1D4ED8">Fix:</b> each task loops over the hours; steps stay idempotent.</p></div>
+</div>
+<div class="cards">
+<div class="card"><h3 style="font-size:40px">Out of memory</h3><p style="font-size:30px">Day 3: a DuckDB aggregate ran out of memory and the container was killed.</p><p style="font-size:30px;margin-top:10px"><b style="color:#1D4ED8">Fix:</b> aggregate on narrow keys, one thread, 3 GB limit.</p></div>
+<div class="card"><h3 style="font-size:40px">DuckDB versus BI</h3><p style="font-size:30px">One writer, and Metabase has no native DuckDB driver.</p><p style="font-size:30px;margin-top:10px"><b style="color:#1D4ED8">Fix:</b> a Postgres serving layer for the 3 small marts.</p></div>
+</div>
+</div>
+<p style="font-size:34px;margin:24px 0 0;color:#0F172A"><b>Lesson:</b> a 3-hour smoke test passed; only the full week exposed the memory problem.</p>
 <aside>About 1.5 minutes. Be candid: these are the real problems we hit, and the fixes are in the repo and the README troubleshooting table. One: we pinned a MinIO image tag from memory and it did not exist because MinIO stopped publishing official images, so we verify tags and pin by digest. Two: our first DAG used one mapped task per hour; airflow dags backfill deadlocks on mapped tasks in Airflow 2.10, so each task now loops over hours, which is safe because every step is idempotent. Three: on day 3 a DuckDB aggregation (top_repos with a count distinct) ran out of memory and the scheduler container was killed; we rewrote it to aggregate on narrow keys first, dropped the distinct count, ran dbt on one thread and raised the container limit to 3 GB. Four: DuckDB has one writer and Metabase has no native driver, so we added the Postgres serving layer. Overall lesson: scale the test before trusting it, and test from a clean state.</aside>
 </section>

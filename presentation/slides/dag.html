@@ -1,18 +1,14 @@
 <section id="dag">
 <p class="eyebrow">ORCHESTRATION</p>
 <h2>Six tasks per day, safe to re-run</h2>
-<div class="row" style="gap:16px;margin-bottom:48px">
-<div class="chip rise" style="--i:0"><p class="n">ingest</p><p class="d">download, upload raw</p></div>
-<div class="chip rise" style="--i:1"><p class="n">to_parquet</p><p class="d">clean, compress</p></div>
-<div class="chip rise" style="--i:2"><p class="n">load_duckdb</p><p class="d">load raw.events</p></div>
-<div class="chip rise" style="--i:3"><p class="n">dbt_run</p><p class="d">build models</p></div>
-<div class="chip rise" style="--i:4"><p class="n">dbt_test</p><p class="d">21 data tests</p></div>
-<div class="chip rise" style="--i:5"><p class="n">export_marts</p><p class="d">to Postgres</p></div>
+<div class="row" style="gap:12px;margin-bottom:36px">
+<div class="chip"><p class="n" style="font-size:30px">1 ingest</p><p class="d">download + upload raw</p></div><div class="chip"><p class="n" style="font-size:30px">2 to_parquet</p><p class="d">clean, compress</p></div><div class="chip"><p class="n" style="font-size:30px">3 load_duckdb</p><p class="d">load raw.events</p></div><div class="chip"><p class="n" style="font-size:30px">4 dbt_run</p><p class="d">build models</p></div><div class="chip"><p class="n" style="font-size:30px">5 dbt_test</p><p class="d">21 data tests</p></div><div class="chip"><p class="n" style="font-size:30px">6 export_marts</p><p class="d">copy to Postgres</p></div>
 </div>
 <div class="cards">
 <div class="card"><h3>Idempotent</h3><p>Keys come from date and hour. Loads delete then insert. Retries never duplicate.</p></div>
 <div class="card"><h3>Backfillable</h3><p>One run per day. Seven daily runs loaded 29.8 M events, about 5 minutes each.</p></div>
 <div class="card"><h3>One writer</h3><p>DuckDB allows a single writer, so only one run is active at a time.</p></div>
 </div>
+<p class="small" style="margin-top:28px">Retries: 2 per task · daily schedule · created paused, history loaded by backfill</p>
 <aside>About 1 minute. One DAG run equals one day (24 hourly files). The DAG is created paused and history is loaded with the backfill command, which is what make run does. Each task retries twice. We use an Airflow Variable to choose which hours to load, so make sample loads only hours 0 to 2 for a one-minute smoke test. Be ready to explain idempotency: object keys derive from date and hour, the load deletes rows from the same source file before inserting, and the marts are rebuilt, so retries and re-runs are safe. Mention that tasks loop over hours instead of one task per hour because backfill deadlocked on mapped tasks (details on the challenges slide).</aside>
 </section>

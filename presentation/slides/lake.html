@@ -2,23 +2,23 @@
 <p class="eyebrow">DATA LAKE</p>
 <h2>Raw stays untouched; Parquet makes it fast</h2>
 <div class="row" style="gap:48px;align-items:flex-start">
-<div class="col" style="width:1000px;gap:20px">
-<div class="code" style="font-size:26px;line-height:1.6">
-<p style="margin:0;color:#93C5FD;font-size:26px">raw/year=2024/month=01/day=01/</p>
-<p style="margin:0 0 16px;color:#E2E8F0;font-size:26px">&nbsp;&nbsp;2024-01-01-0.json.gz</p>
-<p style="margin:0;color:#86EFAC;font-size:26px">processed/year=2024/month=01/day=01/</p>
-<p style="margin:0;color:#E2E8F0;font-size:26px">&nbsp;&nbsp;2024-01-01-0.parquet</p>
+<div class="col" style="width:1040px;gap:28px">
+<div class="code" style="font-size:34px;line-height:1.6">
+<p style="margin:0;color:#93C5FD;font-size:34px">raw/year=2024/month=01/day=01/</p>
+<p style="margin:0 0 14px;color:#E2E8F0;font-size:34px">&nbsp;&nbsp;2024-01-01-0.json.gz</p>
+<p style="margin:0;color:#86EFAC;font-size:34px">processed/year=2024/month=01/day=01/</p>
+<p style="margin:0;color:#E2E8F0;font-size:34px">&nbsp;&nbsp;2024-01-01-0.parquet</p>
 </div>
-<ul style="font-size:30px">
+<ul style="font-size:38px">
 <li>Raw is immutable: any step can be re-run from the source.</li>
 <li>Date partitions work with DuckDB, Spark or Athena.</li>
 <li>We keep 4 payload fields; the full payload stays in raw.</li>
 </ul>
 </div>
-<div class="stat" style="width:616px;text-align:center">
-<p class="num" style="font-size:88px">74.5 MB</p>
-<p class="lab" style="margin-bottom:20px">gzipped JSON per hour</p>
-<p class="num" style="font-size:88px;color:#0F766E">3.0 MB</p>
+<div class="stat" style="width:576px;text-align:center">
+<p class="num" style="font-size:92px">74.5 MB</p>
+<p class="lab" style="margin-bottom:24px">gzipped JSON per hour</p>
+<p class="num" style="font-size:92px;color:#0F766E">3.0 MB</p>
 <p class="lab">zstd Parquet, about 25x smaller</p>
 </div>
 </div>
