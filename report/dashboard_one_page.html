@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GH Archive dashboard: one-page summary</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 10.2pt; line-height: 1.4; color: #1f2937; margin: 0; }
+  .head { border-bottom: 3px solid #1d4ed8; padding-bottom: 6pt; margin-bottom: 9pt; }
+  h1 { font-size: 18.5pt; margin: 0 0 2pt; color: #0f172a; line-height: 1.15; }
+  .sub { font-size: 9.2pt; color: #475569; }
+  .row { display: flex; gap: 12pt; align-items: flex-start; }
+  .shot { width: 61%; flex: none; }
+  .shot img { width: 100%; border: 1px solid #cbd5e1; border-radius: 4pt; display: block; }
+  .shot .cap { font-size: 8pt; color: #64748b; margin-top: 3pt; }
+  .side { flex: 1; }
+  h2 { font-size: 11pt; margin: 0 0 4pt; color: #1e3a8a; }
+  .tile { border-left: 4px solid #1d4ed8; background: #eff6ff; padding: 7pt 9pt; margin-bottom: 8pt; border-radius: 0 4pt 4pt 0; }
+  .tile b { color: #0f172a; display: block; font-size: 10.4pt; }
+  .tile span { font-size: 9.8pt; }
+  .kpi { display: flex; gap: 6pt; margin: 0 0 8pt; }
+  .kpi div { flex: 1; border: 1px solid #d1d5db; border-radius: 4pt; padding: 4pt 6pt; text-align: center; background: #f9fafb; }
+  .kpi b { display: block; font-size: 13pt; color: #1d4ed8; line-height: 1.1; }
+  .kpi span { font-size: 7.6pt; color: #475569; }
+  .box { border: 1px solid #d1d5db; border-radius: 4pt; padding: 7pt 9pt; margin-top: 8pt; font-size: 9.2pt; background: #f9fafb; }
+  .box code { font-family: Menlo, Consolas, monospace; font-size: 8.2pt; background: #e2e8f0; padding: 0 2pt; border-radius: 2pt; }
+  .take { margin-top: 12pt; background: #0f172a; color: #e2e8f0; border-radius: 5pt; padding: 9pt 12pt; font-size: 10.6pt; }
+  .take b { color: #93c5fd; }
+  .foot { margin-top: 12pt; border-top: 1px solid #cbd5e1; padding-top: 4pt; font-size: 8pt; color: #64748b; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="head">
+  <h1>What is the open-source world doing?</h1>
+  <div class="sub">Dashboard summary &nbsp;|&nbsp; public GitHub events from GH Archive, 1 to 7 January 2024 &nbsp;|&nbsp; built with Airflow, MinIO, DuckDB, dbt and Metabase</div>
+</div>
+
+<div class="kpi">
+  <div><b>29.8 M</b><span>events analysed</span></div>
+  <div><b>7 days</b><span>1 to 7 Jan 2024</span></div>
+  <div><b>4 tiles</b><span>one Date filter for all</span></div>
+  <div><b>21 / 21</b><span>dbt data tests pass</span></div>
+</div>
+
+<div class="row">
+  <div class="shot">
+    <img src="../dashboard/screenshots/dashboard_full_range.jpg" alt="Metabase dashboard with four tiles and an insight sentence under each">
+    <div class="cap">The Metabase dashboard (full week). Each tile has a title, labelled axes and an insight sentence.</div>
+  </div>
+  <div class="side">
+    <h2>What each tile tells us</h2>
+    <div class="tile"><b>1. Share of events by type</b><span>Code pushes dominate: <b style="display:inline">66.9%</b> of events. Stars and forks together are only about 5%.</span></div>
+    <div class="tile"><b>2. Events per day</b><span>Activity follows the working week: Wednesday to Friday reach 4.7 to 4.8 M events; Saturday drops about <b style="display:inline">30%</b> to 3.35 M.</span></div>
+    <div class="tile"><b>3. Top 10 repositories</b><span>A few, often automated, repositories dominate. The busiest has about <b style="display:inline">401,000</b> events in the week.</span></div>
+    <div class="tile"><b>4. Activity by hour (UTC)</b><span>Peak at <b style="display:inline">12:00 UTC</b> (1.65 M events), driven by bots running scheduled workflows (36.4% of that hour). Quietest: 02:00 to 04:59 UTC.</span></div>
+
+    <div class="box">
+      <b>How to read it:</b> the <b>Date</b> filter at the top changes all four tiles. The insight sentences always describe the full week.<br>
+      <b>Where the numbers come from:</b> dbt marts <code>daily_event_counts</code>, <code>top_repos</code>, <code>hourly_activity</code>, copied to Postgres for Metabase.<br>
+      <b>Run it:</b> <code>make up</code>, <code>make sample</code>, <code>make dashboard</code>, then open <code>localhost:3000</code>.
+    </div>
+  </div>
+</div>
+
+<div class="take"><b>Takeaway:</b> raw event counts overstate human activity. Bots make about 19.5% of events from only 0.1% of accounts, and the noon peak is automation, not people. The dashboard keeps the data needed to see that.</div>
+
+<div class="foot">
+  <span>Md Mumtaz and Krish Darji &nbsp;|&nbsp; 25 November 2026</span>
+  <span>github.com/mdmumtaz7480-eng/GHArchive_Pipeline</span>
+</div>
+</body>
+</html>
