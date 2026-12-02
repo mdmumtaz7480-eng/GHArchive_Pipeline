@@ -2,8 +2,10 @@ version: 2
 
 models:
   - name: dim_event_type
-    description: "Event types with a category (Code, Collaboration, Popularity, Other)."
+    description: "Event types with a readable label and a category (Code, Collaboration, Popularity, Other)."
     columns:
+      - name: event_label
+        description: "Human-readable name of the event type, e.g. PushEvent = Code push, WatchEvent = Star."
       - name: event_type
         tests:
           - not_null

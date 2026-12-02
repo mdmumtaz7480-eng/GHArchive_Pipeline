@@ -106,13 +106,13 @@ raw.events  ──►  staging.stg_events  ──►  core.dim_event_type
 | Model | Grain | Purpose |
 |---|---|---|
 | `stg_events` | one row per event | Deduplicates on `event_id` (GH Archive can repeat events across files), drops rows without actor/repo. |
-| `dim_event_type` | one row per event type | Adds a category (Code / Collaboration / Popularity / Other) for grouping. |
+| `dim_event_type` | one row per event type | Adds a readable label (e.g. PushEvent = Code push) and a category (Code / Collaboration / Popularity / Other). |
 | `dim_repo` | one row per repository | Latest known name (repos get renamed), owner, first-seen time. |
 | `dim_actor` | one row per account | Latest login, bot flag, first-seen time. |
 | `fct_events` | one row per event | Narrow fact table with keys to the dimensions, **sorted by date and hour** so date filters skip data. |
 | `daily_event_counts` | date × event type | Feeds "share by type" and "events per day". |
 | `hourly_activity` | date × hour | Feeds "activity by hour of day". |
-| `top_repos` | date × repo (top 200 per day) | Feeds "top 10 repositories". |
+| `top_repos` | date × repo (top 200 per day, ranked) | Feeds "top 10 repositories"; `daily_rank` gives each repository's rank within its day. |
 
 **Why a star schema plus marts:** the fact and dimensions keep the model clean and reusable;
 the marts pre-aggregate exactly what each dashboard tile needs, so dashboard queries are instant.
@@ -130,14 +130,14 @@ event type does not break the pipeline) and for hours 0–23.
 
 ## 5. Dashboard
 
-Four tiles, each with a title, axis labels and a description (info icon), and a **Date** filter
-connected to all of them:
+Four tiles, each with a title, axis labels, a description (info icon) and a one-sentence **insight**
+under it (the insights describe the full 1–7 January week), and a **Date** filter connected to all of them:
 
 | Tile | Chart | Question |
 |---|---|---|
 | Share of events by type | Donut | Which event types dominate? |
 | Events per day | Bar | How does activity change over time? |
-| Top 10 most active repositories | Bar | Which repositories are busiest? |
+| Top 10 most active repositories | Horizontal bar | Which repositories are busiest? |
 | Activity by hour of day (UTC) | Bar | When is the community most active? |
 
 Screenshots: [`dashboard/screenshots/`](dashboard/screenshots/). Definition export:

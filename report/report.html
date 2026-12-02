@@ -133,13 +133,13 @@
 <table>
   <tr><th style="width:21%">Model</th><th style="width:21%">Grain</th><th>Design rationale</th></tr>
   <tr><td><code>stg_events</code></td><td>one row per event</td><td>Deduplicates on <code>event_id</code> and removes rows without actor or repository, so every downstream model can trust the keys.</td></tr>
-  <tr><td><code>dim_event_type</code></td><td>one per event type (15)</td><td>Adds a business category (Code, Collaboration, Popularity, Other) for grouping.</td></tr>
+  <tr><td><code>dim_event_type</code></td><td>one per event type (15)</td><td>Adds a readable label (for example PushEvent = Code push) and a business category (Code, Collaboration, Popularity, Other).</td></tr>
   <tr><td><code>dim_repo</code></td><td>one per repository (2.9 M)</td><td>Keeps the latest name, because repositories get renamed, plus owner and first-seen time.</td></tr>
   <tr><td><code>dim_actor</code></td><td>one per account (2.0 M)</td><td>Latest login and a bot flag (login ends in <code>[bot]</code>).</td></tr>
   <tr><td><code>fct_events</code></td><td>one row per event (29.8 M)</td><td>Narrow fact table with keys and measures, physically ordered by date and hour so date filters skip data (DuckDB tables cannot be partitioned).</td></tr>
   <tr><td><code>daily_event_counts</code></td><td>date x event type</td><td>Feeds "share by type" and "events per day".</td></tr>
   <tr><td><code>hourly_activity</code></td><td>date x hour</td><td>Feeds "activity by hour"; also stores distinct active accounts.</td></tr>
-  <tr><td><code>top_repos</code></td><td>date x repository (top 200 per day)</td><td>Feeds "top 10 repositories". It keeps 200 per day to stay small, which makes a multi-day top 10 an approximation (Section 8).</td></tr>
+  <tr><td><code>top_repos</code></td><td>date x repository (top 200 per day, ranked)</td><td>Feeds "top 10 repositories"; <code>daily_rank</code> ranks each repository within its day. It keeps 200 per day to stay small, which makes a multi-day top 10 an approximation (Section 8).</td></tr>
 </table>
 <p>A star schema with pre-aggregated marts was chosen because the dimensions and fact stay reusable for new questions, while the marts make the dashboard fast. A representative model (the memory-friendly <code>top_repos</code> mart) aggregates on narrow keys first and joins the wide name column last:</p>
 <pre>with daily as (
@@ -159,13 +159,13 @@ from daily d join {{ ref('dim_repo') }} r using (repo_id)</pre>
 <p>Image and package versions are pinned (Airflow 2.10.5, dbt-core 1.8.9, dbt-duckdb 1.8.4, DuckDB 1.1.3, Postgres 16.4, Metabase 0.50.36; the MinIO image is pinned by digest). Containers have memory limits so the stack fits an 8 GB laptop. A new user runs <code>make up</code>, then <code>make sample</code> for a 1 to 2 minute smoke test, or <code>make run</code> for the full 7 days (about 5 minutes per day), then <code>make dashboard</code>. The README gives expected output for every step.</p>
 
 <h2>6. Results and insights from the dashboard</h2>
-<p>The dashboard (Figure 3) has four tiles with titles, axis labels and descriptions, and a <b>Date</b> filter connected to all of them. Figure 4 shows the same dashboard filtered to 3 to 5 January: the total in the donut (14,303,893) equals the sum of the three daily bars (4,814,697 + 4,743,664 + 4,745,532), which confirms the filter is wired end to end.</p>
+<p>The dashboard (Figure 3) has four tiles with titles, axis labels and descriptions, a one-sentence insight under each tile (describing the full week), and a <b>Date</b> filter connected to all of them. Figure 4 shows the same dashboard filtered to 3 to 5 January: the total in the donut (14,303,893) equals the sum of the three daily bars (4,814,697 + 4,743,664 + 4,745,532), which confirms the filter is wired end to end.</p>
 <figure>
-  <img src="../dashboard/screenshots/dashboard_full_range.jpg" alt="Dashboard, full range" style="width:80%">
+  <img src="../dashboard/screenshots/dashboard_full_range.jpg" alt="Dashboard, full range" style="width:58%">
   <figcaption>Figure 3. The Metabase dashboard over the full week (29,804,303 events after deduplication).</figcaption>
 </figure>
 <figure>
-  <img src="../dashboard/screenshots/dashboard_filtered_jan3-5.jpg" alt="Dashboard, filtered" style="width:80%">
+  <img src="../dashboard/screenshots/dashboard_filtered_jan3-5.jpg" alt="Dashboard, filtered" style="width:58%">
   <figcaption>Figure 4. The same dashboard with the Date filter set to 3 to 5 January 2024.</figcaption>
 </figure>
 

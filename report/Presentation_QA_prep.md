@@ -107,7 +107,7 @@ The sum is a little over 15 minutes if the demo runs long. If you are short on t
 **Why do you rebuild all tables each run?** Simplicity: marts are tiny and the full rebuild takes about a minute. The cost grows with data, so incremental models are our first extension.
 
 ### Dashboard and insights
-**What does the dashboard show?** Four tiles: share of events by type, events per day, top 10 repositories, activity by hour (UTC), with one Date filter wired to all four. For 3 to 5 January the donut total (14,303,893) equals the sum of the three bars, which shows the filter is wired end to end.
+**What does the dashboard show?** Four tiles: share of events by type, events per day, top 10 repositories, activity by hour (UTC), with one Date filter wired to all four and a one-sentence insight under each tile (the insights describe the full week). For 3 to 5 January the donut total (14,303,893) equals the sum of the three bars, which shows the filter is wired end to end.
 
 **What is the most interesting finding?** The noon peak. Hour 12 UTC is the busiest (1.65 M events), but bots are 36.4% of that hour and `github-actions[bot]` alone made 529,551 events, consistent with scheduled workflows at noon. The number of distinct accounts peaks later, at 14:00 UTC. We found it with two SQL queries over the core tables.
 

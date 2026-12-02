@@ -24,7 +24,7 @@ Images referenced as `/_blob/<id>` in the slide files are uploaded copies of fil
 |---|---|---|
 | architecture | `54eee255560172e74b09434edcefa062` | `presentation/images/architecture_slide.png` |
 | warehouse | `9cef8d2cdec35fe8c355a08ccded0706` | `report/warehouse_model.png` |
-| dashboard | `3f05276f386dfacb08ab1524612f0938` | `dashboard/screenshots/dashboard_full_range.jpg` |
+| dashboard | `fa9c6992f404a450267bdd6199c82dbb` | `dashboard/screenshots/dashboard_full_range.jpg` |
 
 To present: open the deck in the Slides artifact and download it as PowerPoint or PDF from the
 Share/Export menu (the artifact is private until its owner shares it). The speaker notes and the

@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: stg_events
+    description: >
+      Single clean entry point for all later models: one row per GitHub event, deduplicated on
+      event_id (GH Archive can repeat events across hourly files), with typed columns, parsed
+      timestamps, and rows without an actor or repository removed.
+    columns:
+      - name: event_id
+        description: "GitHub event id (unique after deduplication)."
+      - name: created_at
+        description: "Event timestamp in UTC."
