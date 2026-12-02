@@ -1,16 +1,17 @@
 <section id="tools" class="alt">
 <p class="eyebrow">TOOLS</p>
 <h2>Each tool earns its place</h2>
-<table style="font-size:38px">
+<table style="font-size:36px">
 <tr style="background:#1D4ED8"><th style="width:28%">Tool</th><th style="width:22%">Purpose</th><th>Why this one</th></tr>
-<tr><td><b>Docker Compose</b></td><td>Run everything</td><td>One command, same stack everywhere</td></tr>
+<tr><td><b>Docker Compose</b></td><td>Run everything</td><td>One command, same stack</td></tr>
 <tr><td><b>Airflow</b></td><td>Orchestration</td><td>Schedules, retries, backfills</td></tr>
 <tr><td><b>MinIO</b></td><td>Data lake</td><td>S3-compatible, no cloud cost</td></tr>
-<tr><td><b>Parquet</b></td><td>File format</td><td>Columnar, 25x smaller than raw JSON</td></tr>
-<tr><td><b>DuckDB</b></td><td>Warehouse</td><td>No server; fast columnar SQL on 8 GB</td></tr>
+<tr><td><b>Parquet</b></td><td>File format</td><td>Columnar, 25x smaller than JSON</td></tr>
+<tr><td><b>DuckDB</b></td><td>Warehouse</td><td>No server; columnar SQL on 8 GB</td></tr>
 <tr><td><b>dbt</b></td><td>Transformations</td><td>Modular SQL with tests and docs</td></tr>
-<tr><td><b>Postgres + Metabase</b></td><td>Dashboard</td><td>Metabase cannot read DuckDB natively</td></tr>
+<tr><td><b>Postgres + Metabase</b></td><td>Dashboard</td><td>Metabase has no DuckDB driver</td></tr>
 </table>
-<p class="small" style="margin-top:22px">Deliberately not used: Kafka, Spark, a cloud warehouse. About 30 M rows fit on one machine.</p>
-<aside>About 1.5 minutes. This is the slide every member must be able to defend. Docker Compose: reproducibility. Airflow: scheduling, retries and especially backfills. MinIO: S3-compatible lake with no cloud bill; raw zone immutable. Parquet: an hourly file goes from 74.5 MB gzipped JSON to 3.0 MB. DuckDB: embedded columnar engine, chosen over BigQuery to avoid cost and cloud setup while keeping columnar analytics, and over Postgres because column stores are much faster for aggregation. dbt: tested, modular transformations. Postgres plus Metabase: Metabase has no native DuckDB support (it needs an unvetted community driver), and DuckDB allows only one writer, so we publish three tiny marts to Postgres. Why no Spark or Kafka: data is batch and fits on one machine; extra tools would add cost without value.</aside>
+<p class="small" style="margin-top:16px">Deliberately not used: Kafka, Spark, a cloud warehouse. About 30 M rows fit on one machine.</p>
+<div style="position:absolute;left:0;bottom:0;width:640px;height:10px;background:#1D4ED8"></div>
+<aside>About 1 minute 15 seconds. 5 minutes. This is the slide every member must be able to defend. Docker Compose: reproducibility. Airflow: scheduling, retries and especially backfills. MinIO: S3-compatible lake with no cloud bill; raw zone immutable. Parquet: an hourly file goes from 74.5 MB gzipped JSON to 3.0 MB. DuckDB: embedded columnar engine, chosen over BigQuery to avoid cost and cloud setup while keeping columnar analytics, and over Postgres because column stores are much faster for aggregation. dbt: tested, modular transformations. Postgres plus Metabase: Metabase has no native DuckDB support (it needs an unvetted community driver), and DuckDB allows only one writer, so we publish three tiny marts to Postgres. Why no Spark or Kafka: data is batch and fits on one machine; extra tools would add cost without value.</aside>
 </section>

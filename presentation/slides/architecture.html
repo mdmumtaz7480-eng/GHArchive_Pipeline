@@ -18,5 +18,6 @@
 <div style="flex:1"><div class="node tile" style="min-height:230px"><p class="nm">Metabase dashboard</p><p class="sb">4 tiles + date filter</p><p class="sb">reads Postgres</p></div></div>
 </div>
 <p class="small">Raw files stay untouched in MinIO; only small, aggregated tables reach the dashboard.</p>
-<aside>About 1.5 minutes. Walk left to right. GH Archive hourly files go through six Airflow tasks. ingest writes the untouched JSON to MinIO raw; to_parquet writes cleaned Parquet to MinIO processed; load_duckdb loads it into DuckDB; dbt_run builds staging, core and marts and dbt_test checks them; export_marts copies three tiny aggregate tables to Postgres, which Metabase reads. Everything runs in Docker Compose on one machine. If asked why Postgres is there at all, jump to the tools slide: Metabase cannot read DuckDB natively and DuckDB has one writer.</aside>
+<div style="position:absolute;left:0;bottom:0;width:480px;height:10px;background:#1D4ED8"></div>
+<aside>About 1 minute 15 seconds. 5 minutes. Walk left to right. GH Archive hourly files go through six Airflow tasks. ingest writes the untouched JSON to MinIO raw; to_parquet writes cleaned Parquet to MinIO processed; load_duckdb loads it into DuckDB; dbt_run builds staging, core and marts and dbt_test checks them; export_marts copies three tiny aggregate tables to Postgres, which Metabase reads. Everything runs in Docker Compose on one machine. If asked why Postgres is there at all, jump to the tools slide: Metabase cannot read DuckDB natively and DuckDB has one writer.</aside>
 </section>

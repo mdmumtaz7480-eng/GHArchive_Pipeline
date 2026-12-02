@@ -1,4 +1,4 @@
-<section id="challenges">
+<section id="challenges" class="alt">
 <p class="eyebrow">CHALLENGES AND LESSONS</p>
 <h2>What went wrong, and what we changed</h2>
 <div class="col" style="gap:24px">
@@ -12,5 +12,6 @@
 </div>
 </div>
 <p style="font-size:34px;margin:24px 0 0;color:#0F172A"><b>Lesson:</b> a 3-hour smoke test passed; only the full week exposed the memory problem.</p>
-<aside>About 1.5 minutes. Be candid: these are the real problems we hit, and the fixes are in the repo and the README troubleshooting table. One: we pinned a MinIO image tag from memory and it did not exist because MinIO stopped publishing official images, so we verify tags and pin by digest. Two: our first DAG used one mapped task per hour; airflow dags backfill deadlocks on mapped tasks in Airflow 2.10, so each task now loops over hours, which is safe because every step is idempotent. Three: on day 3 a DuckDB aggregation (top_repos with a count distinct) ran out of memory and the scheduler container was killed; we rewrote it to aggregate on narrow keys first, dropped the distinct count, ran dbt on one thread and raised the container limit to 3 GB. Four: DuckDB has one writer and Metabase has no native driver, so we added the Postgres serving layer. Overall lesson: scale the test before trusting it, and test from a clean state.</aside>
+<div style="position:absolute;left:0;bottom:0;width:1760px;height:10px;background:#1D4ED8"></div>
+<aside>About 1 minute. 5 minutes. Be candid: these are the real problems we hit, and the fixes are in the repo and the README troubleshooting table. One: we pinned a MinIO image tag from memory and it did not exist because MinIO stopped publishing official images, so we verify tags and pin by digest. Two: our first DAG used one mapped task per hour; airflow dags backfill deadlocks on mapped tasks in Airflow 2.10, so each task now loops over hours, which is safe because every step is idempotent. Three: on day 3 a DuckDB aggregation (top_repos with a count distinct) ran out of memory and the scheduler container was killed; we rewrote it to aggregate on narrow keys first, dropped the distinct count, ran dbt on one thread and raised the container limit to 3 GB. Four: DuckDB has one writer and Metabase has no native driver, so we added the Postgres serving layer. Overall lesson: scale the test before trusting it, and test from a clean state.</aside>
 </section>

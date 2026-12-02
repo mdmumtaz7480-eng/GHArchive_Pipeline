@@ -15,20 +15,15 @@
   "order": [
     "cover",
     "problem",
-    "dataset",
     "architecture",
     "tools",
-    "dag",
-    "demo",
+    "pipeline",
     "lake",
     "warehouse",
-    "tests",
     "dashboard",
     "dashboard2",
     "insights",
-    "noon",
     "challenges",
-    "future",
     "close"
   ],
   "sections": {
@@ -41,7 +36,7 @@
       "start": "architecture"
     },
     "s3": {
-      "description": "Warehouse design and data quality",
+      "description": "Data lake, warehouse and data quality",
       "start": "lake"
     },
     "s4": {

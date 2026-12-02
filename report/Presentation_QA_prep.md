@@ -2,29 +2,24 @@
 
 Format: about 15 minutes of presentation plus 5 minutes of questions. **Every member can be asked about any part of the project**, so everyone reads this whole sheet.
 
-## 1. Timing plan (17 slides, about 15 minutes)
+## 1. Timing plan (12 slides, about 14.5 minutes)
 
 | # | Slide | Time | Suggested speaker (swap as you like) |
 |---|---|---|---|
 | 1 | Cover | 0:30 | A |
-| 2 | The problem | 1:00 | A |
-| 3 | The data (GH Archive) | 1:00 | A |
-| 4 | Architecture | 1:30 | A |
-| 5 | Tools and why | 1:30 | B |
-| 6 | The DAG | 1:00 | B |
-| 7 | Live demo | 3:00 | B |
-| 8 | Data lake and Parquet | 1:00 | B |
-| 9 | Warehouse model | 1:30 | C |
-| 10 | dbt tests | 1:00 | C |
-| 11 | Dashboard, tiles 1 and 2 | 1:00 | C |
-| 12 | Dashboard, tiles 3 and 4 | 0:45 | C |
-| 13 | Insights | 1:00 | C |
-| 14 | The noon spike | 1:00 | C |
-| 15 | Challenges | 1:30 | A |
-| 16 | Limits and next steps | 0:45 | A |
-| 17 | Takeaways and questions | 0:30 | A |
+| 2 | Problem and data | 1:15 | A |
+| 3 | Architecture | 1:15 | A |
+| 4 | Tools and why | 1:15 | B |
+| 5 | Pipeline and live demo | 3:00 | B |
+| 6 | Data lake and Parquet | 0:45 | B |
+| 7 | Warehouse and data quality | 1:30 | C |
+| 8 | Dashboard, tiles 1 and 2 | 1:00 | C |
+| 9 | Dashboard, tiles 3 and 4 | 0:45 | C |
+| 10 | Insights and the noon finding | 1:30 | C |
+| 11 | Challenges | 1:00 | A |
+| 12 | Limits, next steps and takeaways | 0:45 | A |
 
-The sum is a little over 15 minutes if the demo runs long. If you are short on time, cut slide 14 to 30 seconds and skip slide 16 aloud (the audience can read it). Speaker notes with a talk track are attached to every slide.
+That leaves about 30 seconds of slack in 15 minutes. If the demo runs long, shorten slide 10 to one minute and let the audience read slide 12. Speaker notes with a talk track are attached to every slide.
 
 ## 2. Before the talk: demo checklist
 

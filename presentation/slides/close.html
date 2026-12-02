@@ -1,12 +1,21 @@
-<section id="close" class="dark">
-<p class="eyebrow">TAKEAWAYS</p>
+<section id="close">
+<p class="eyebrow">LIMITS, NEXT STEPS AND TAKEAWAYS</p>
 <h2>A pipeline you can run, test and trust</h2>
-<div class="col" style="gap:26px;margin-bottom:44px">
-<p class="lead" style="color:#E2E8F0;font-size:42px"><b style="color:#93C5FD">Reproducible:</b> one command starts it, the README gives expected output.</p>
-<p class="lead" style="color:#E2E8F0;font-size:42px"><b style="color:#93C5FD">Orchestrated:</b> scheduled, retried and backfilled with Airflow.</p>
-<p class="lead" style="color:#E2E8F0;font-size:42px"><b style="color:#93C5FD">Trustworthy:</b> 21 dbt tests before anything reaches the dashboard.</p>
-<p class="lead" style="color:#E2E8F0;font-size:42px"><b style="color:#93C5FD">Insightful:</b> automation drives a fifth of GitHub's public events.</p>
+<div class="cards" style="margin-bottom:24px">
+<div class="card" style="padding:22px 30px"><h3 style="font-size:40px">Limitations</h3>
+<ul style="font-size:30px"><li>Bots detected by name only</li><li>Top 10 is approximate: daily top 200 kept</li><li>Warehouse holds 3 copies (4.6 GB)</li><li>One week of data, UTC only</li></ul></div>
+<div class="card blue" style="padding:22px 30px"><h3 style="font-size:40px">Next steps</h3>
+<ul style="font-size:30px"><li>Filter bots and spam</li><li>dbt incremental models</li><li>Cloud storage and warehouse</li><li>Failure alerts, richer payload</li></ul></div>
 </div>
-<h2 style="font-size:96px;margin:0">Questions?</h2>
-<aside>About 30 seconds. Summarise in one sentence each: reproducible, orchestrated, trustworthy, insightful. Then invite questions and remind the team that anyone may be asked about any part of the project, so each member should be ready for the Q&A prep sheet in the repository (report/Presentation_QA_prep.md).</aside>
+<div style="background:#0F172A;border-radius:20px;padding:30px 40px;display:flex;gap:40px;align-items:center">
+<div class="col" style="gap:8px;flex:1">
+<p style="font-size:32px;color:#E2E8F0;margin:0"><b style="color:#93C5FD">Reproducible:</b> one command starts it</p>
+<p style="font-size:32px;color:#E2E8F0;margin:0"><b style="color:#93C5FD">Orchestrated:</b> scheduled, retried, backfilled</p>
+<p style="font-size:32px;color:#E2E8F0;margin:0"><b style="color:#93C5FD">Trustworthy:</b> 21 dbt tests before the dashboard</p>
+<p style="font-size:32px;color:#E2E8F0;margin:0"><b style="color:#93C5FD">Insightful:</b> bots make a fifth of events</p>
+</div>
+<p style="font-family:'Space Grotesk','Inter',Arial,sans-serif;font-size:88px;font-weight:700;color:#F1F5F9;margin:0">Questions?</p>
+</div>
+<div style="position:absolute;left:0;bottom:0;width:1920px;height:10px;background:#1D4ED8"></div>
+<aside>About 45 seconds. Limitations first, honestly: the bot flag only catches accounts with the bot suffix, so automation by ordinary accounts (such as the very high-volume personal repositories in the top-10 tile) is not identified; top_repos keeps only 200 repositories per day; raw, staging and fact tables each hold a copy of the events, making the DuckDB file about 4.6 GB; and one week of data cannot show seasonal patterns. Extensions: a spam and bot filter, dbt incremental models so each run only processes the new day, a cloud object store and warehouse by changing connection settings, and alerting. Summarise in one sentence each: reproducible, orchestrated, trustworthy, insightful. Then invite questions and remind the team that anyone may be asked about any part of the project, so each member should be ready for the Q&A prep sheet in the repository (report/Presentation_QA_prep.md).</aside>
 </section>

@@ -1,4 +1,4 @@
-<section id="lake">
+<section id="lake" class="alt">
 <p class="eyebrow">DATA LAKE</p>
 <h2>Raw stays untouched; Parquet makes it fast</h2>
 <div class="row" style="gap:48px;align-items:flex-start">
@@ -22,5 +22,6 @@
 <p class="lab">zstd Parquet, about 25x smaller</p>
 </div>
 </div>
-<aside>About 1 minute. Two zones in MinIO. The raw zone holds exactly what GH Archive published, so if a transformation turns out to be wrong we reprocess without downloading again. The processed zone holds cleaned, typed Parquet, partitioned by date with Hive-style folders. DuckDB converts the JSON with an explicit schema and a 1 GB memory cap, so unneeded payload fields are never even read. Decision to defend: we keep only action, ref, ref_type and commit count from the payload, because the payload differs per event type and dominates file size; the trade-off is that questions about pull-request contents would need the raw files.</aside>
+<div style="position:absolute;left:0;bottom:0;width:960px;height:10px;background:#1D4ED8"></div>
+<aside>About 45 seconds. Two zones in MinIO. The raw zone holds exactly what GH Archive published, so if a transformation turns out to be wrong we reprocess without downloading again. The processed zone holds cleaned, typed Parquet, partitioned by date with Hive-style folders. DuckDB converts the JSON with an explicit schema and a 1 GB memory cap, so unneeded payload fields are never even read. Decision to defend: we keep only action, ref, ref_type and commit count from the payload, because the payload differs per event type and dominates file size; the trade-off is that questions about pull-request contents would need the raw files.</aside>
 </section>

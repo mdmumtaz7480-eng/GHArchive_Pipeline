@@ -1,13 +1,20 @@
 <section id="insights" class="alt">
 <p class="eyebrow">INSIGHTS</p>
 <h2>What the data says</h2>
-<div class="stats" style="margin-bottom:32px">
-<div class="stat rise" style="--i:0"><p class="num" style="font-size:116px">66.9%</p><p class="lab" style="font-size:34px">of events are code pushes; stars and forks are only 5%</p></div>
-<div class="stat rise" style="--i:1"><p class="num" style="font-size:116px">-30%</p><p class="lab" style="font-size:34px">Saturday versus mid-week: activity follows the working week</p></div>
+<div class="row" style="gap:28px;align-items:stretch">
+<div class="col" style="width:1000px;gap:24px">
+<div class="stats" style="gap:24px"><div class="stat" style="padding:30px 32px"><p class="num" style="font-size:100px">66.9%</p><p class="lab" style="font-size:32px">of events are code pushes; stars and forks are only 5%</p></div><div class="stat" style="padding:30px 32px"><p class="num" style="font-size:100px">-30%</p><p class="lab" style="font-size:32px">Saturday versus mid-week: activity follows the working week</p></div></div>
+<div class="stats" style="gap:24px"><div class="stat" style="padding:30px 32px"><p class="num" style="font-size:100px">19.5%</p><p class="lab" style="font-size:32px">of events come from just 0.1% of accounts (bots)</p></div><div class="stat" style="padding:30px 32px"><p class="num" style="font-size:100px">13.4%</p><p class="lab" style="font-size:32px">from one account: github-actions[bot]</p></div></div>
 </div>
-<div class="stats">
-<div class="stat rise" style="--i:2"><p class="num" style="font-size:116px">19.5%</p><p class="lab" style="font-size:34px">of events come from just 0.1% of accounts (bots)</p></div>
-<div class="stat rise" style="--i:3"><p class="num" style="font-size:116px">13.4%</p><p class="lab" style="font-size:34px">from one account: github-actions[bot]</p></div>
+<div style="width:636px;background:#0F172A;border-radius:20px;padding:32px 36px">
+<p style="font-size:26px;letter-spacing:3px;font-weight:600;color:#93C5FD;margin:0 0 10px">A FINDING</p>
+<h3 style="color:#F1F5F9;font-size:48px;margin-bottom:24px">The noon peak is automation, not people</h3>
+<p style="font-size:34px;color:#E2E8F0;margin:0 0 16px"><b style="color:#93C5FD">1.65 M</b> events at 12:00 UTC</p>
+<p style="font-size:34px;color:#E2E8F0;margin:0 0 16px"><b style="color:#93C5FD">36.4%</b> of that hour is bots</p>
+<p style="font-size:34px;color:#E2E8F0;margin:0 0 16px"><b style="color:#93C5FD">529,551</b> from github-actions[bot]</p>
+<p style="font-size:34px;color:#E2E8F0;margin:0"><b style="color:#93C5FD">14:00 UTC</b> is when most people are active</p>
 </div>
-<aside>About 1.5 minutes. Four findings, all verified in the warehouse. One: PushEvent is 66.9 percent (19.9 million of 29.8 million); by category, code is 79.7 percent, collaboration 13.9 percent, popularity (stars and forks) 5.2 percent. Two: mid-week days are 4.7 to 4.8 million events, Saturday 6 January is 3.35 million, about 30 percent lower. Three: only 2,039 accounts (0.10 percent) carry the bot suffix, yet they produce 5.8 million events, 19.5 percent. Four: github-actions[bot] alone produces about 4.0 million events, 13.4 percent. Caveat to state: the bot flag is by name only, and this is one week of data.</aside>
+</div>
+<div style="position:absolute;left:0;bottom:0;width:1600px;height:10px;background:#1D4ED8"></div>
+<aside>About 1 minute 30 seconds. 5 minutes. Four findings, all verified in the warehouse. One: PushEvent is 66.9 percent (19.9 million of 29.8 million); by category, code is 79.7 percent, collaboration 13.9 percent, popularity (stars and forks) 5.2 percent. Two: mid-week days are 4.7 to 4.8 million events, Saturday 6 January is 3.35 million, about 30 percent lower. Three: only 2,039 accounts (0.10 percent) carry the bot suffix, yet they produce 5.8 million events, 19.5 percent. Four: github-actions[bot] alone produces about 4.0 million events, 13.4 percent. Caveat to state: the bot flag is by name only, and this is one week of data. This is the story that shows why the model keeps the dimensions. The activity-by-hour tile peaks at 12:00 UTC with 1.65 million events, a clear jump from 1.26 million at 11:00. Drilling in with the fact table joined to the actor dimension: bots are 36.4 percent of events in that hour, versus 13.8 to 22 percent in neighbouring hours, and github-actions[bot] alone produced 529,551 events at 12:00 UTC, consistent with scheduled workflows set to run at noon. Meanwhile the hour with the most distinct accounts is 14:00 UTC (305,845 across the week), so human activity peaks about two hours later than raw event volume suggests. Say clearly that the cause is our interpretation of the data (consistent with scheduled runs), not something GH Archive states.</aside>
 </section>
