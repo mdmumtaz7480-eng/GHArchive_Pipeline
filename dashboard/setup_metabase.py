@@ -193,7 +193,7 @@ def main():
 
     # Layout (24 columns): each tile has its insight sentence directly beneath it.
     cards = [
-        (-2, c1, daily, 2, 0, 11, 7), (-3, c2, daily, 2, 11, 13, 7),
+        (-2, c1, daily, 2, 0, 13, 7), (-3, c2, daily, 2, 13, 11, 7),
         (-4, c3, repos, 12, 0, 12, 8), (-5, c4, hourly, 12, 12, 12, 8),
     ]
     dashcards = [intro] + [
@@ -201,9 +201,9 @@ def main():
          "parameter_mappings": mapping(cid, tbl), "visualization_settings": {}}
         for i, cid, tbl, r, c, w, h in cards
     ] + [
-        insight(-6, 9, 0, 11, "Code pushes dominate: 66.9% of all events, while stars and forks "
+        insight(-6, 9, 0, 13, "Code pushes dominate: 66.9% of all events, while stars and forks "
                               "together are only about 5%."),
-        insight(-7, 9, 11, 13, "Activity follows the working week: Wednesday to Friday reach about 4.7 to "
+        insight(-7, 9, 13, 11, "Activity follows the working week: Wednesday to Friday reach about 4.7 to "
                                "4.8 million events, and Saturday drops about 30% to 3.35 million."),
         insight(-8, 20, 0, 12, "Activity concentrates in a few, often automated, repositories: the busiest "
                                "has about 401,000 events in the week."),

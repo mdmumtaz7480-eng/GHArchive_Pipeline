@@ -142,14 +142,19 @@
   <tr><td><code>top_repos</code></td><td>date x repository (top 200 per day, ranked)</td><td>Feeds "top 10 repositories"; <code>daily_rank</code> ranks each repository within its day. It keeps 200 per day to stay small, which makes a multi-day top 10 an approximation (Section 8).</td></tr>
 </table>
 <p>A star schema with pre-aggregated marts was chosen because the dimensions and fact stay reusable for new questions, while the marts make the dashboard fast. A representative model (the memory-friendly <code>top_repos</code> mart) aggregates on narrow keys first and joins the wide name column last:</p>
-<pre>with daily as (
+<pre>with agg as (
     select event_date, repo_id, count(*) as event_count
     from {{ ref('fct_events') }}
     group by 1, 2
-    qualify row_number() over (partition by event_date order by count(*) desc) &lt;= 200
+),
+ranked as (
+    select *, row_number() over (partition by event_date
+           order by event_count desc, repo_id) as daily_rank
+    from agg
 )
-select d.event_date, d.repo_id, r.repo_name, d.event_count
-from daily d join {{ ref('dim_repo') }} r using (repo_id)</pre>
+select d.event_date, d.daily_rank, d.repo_id, r.repo_name, d.event_count
+from ranked d join {{ ref('dim_repo') }} r using (repo_id)
+where d.daily_rank &lt;= 200</pre>
 <p><b>Data quality.</b> 21 dbt tests run on every DAG run: <code>not_null</code> and <code>unique</code> on all keys; <code>relationships</code> from the fact to each dimension (no orphan events); and <code>accepted_values</code> for the event types (severity <em>warn</em>, so a new GitHub event type does not stop the pipeline) and for hours 0 to 23. All 21 pass.</p>
 
 <h3>5.4 Serving layer and dashboard as code</h3>

@@ -2,7 +2,7 @@
 
 Format: about 15 minutes of presentation plus 5 minutes of questions. **Every member can be asked about any part of the project**, so everyone reads this whole sheet.
 
-## 1. Timing plan (16 slides, about 15 minutes)
+## 1. Timing plan (17 slides, about 15 minutes)
 
 | # | Slide | Time | Suggested speaker (swap as you like) |
 |---|---|---|---|
@@ -16,14 +16,15 @@ Format: about 15 minutes of presentation plus 5 minutes of questions. **Every me
 | 8 | Data lake and Parquet | 1:00 | B |
 | 9 | Warehouse model | 1:30 | C |
 | 10 | dbt tests | 1:00 | C |
-| 11 | Dashboard | 1:00 | C |
-| 12 | Insights | 1:30 | C |
-| 13 | The noon spike | 1:00 | C |
-| 14 | Challenges | 1:30 | A |
-| 15 | Limits and next steps | 0:45 | A |
-| 16 | Takeaways and questions | 0:30 | A |
+| 11 | Dashboard, tiles 1 and 2 | 1:00 | C |
+| 12 | Dashboard, tiles 3 and 4 | 0:45 | C |
+| 13 | Insights | 1:00 | C |
+| 14 | The noon spike | 1:00 | C |
+| 15 | Challenges | 1:30 | A |
+| 16 | Limits and next steps | 0:45 | A |
+| 17 | Takeaways and questions | 0:30 | A |
 
-The sum is a little over 15 minutes if the demo runs long. If you are short on time, cut slide 13 to 30 seconds and skip slide 15 aloud (the audience can read it). Speaker notes with a talk track are attached to every slide.
+The sum is a little over 15 minutes if the demo runs long. If you are short on time, cut slide 14 to 30 seconds and skip slide 16 aloud (the audience can read it). Speaker notes with a talk track are attached to every slide.
 
 ## 2. Before the talk: demo checklist
 

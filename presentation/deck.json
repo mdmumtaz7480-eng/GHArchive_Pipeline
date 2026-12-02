@@ -1,20 +1,67 @@
 {
   "v": 5,
-  "createdOnFiles": {"v": 1, "at": "2026-11-25T11:00:00Z"},
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-25T11:00:00Z"
+  },
   "lists": "css",
-  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
   "title": "GH Archive Pipeline: Final Presentation",
-  "order": ["cover", "problem", "dataset", "architecture", "tools", "dag", "demo", "lake", "warehouse", "tests", "dashboard", "insights", "noon", "challenges", "future", "close"],
+  "order": [
+    "cover",
+    "problem",
+    "dataset",
+    "architecture",
+    "tools",
+    "dag",
+    "demo",
+    "lake",
+    "warehouse",
+    "tests",
+    "dashboard",
+    "dashboard2",
+    "insights",
+    "noon",
+    "challenges",
+    "future",
+    "close"
+  ],
   "sections": {
-    "s1": {"description": "The problem and the data we chose", "start": "cover"},
-    "s2": {"description": "Architecture, tools and the pipeline demo", "start": "architecture"},
-    "s3": {"description": "Warehouse design and data quality", "start": "lake"},
-    "s4": {"description": "Dashboard and what it tells us", "start": "dashboard"},
-    "s5": {"description": "Challenges, limits and takeaways", "start": "challenges"}
+    "s1": {
+      "description": "The problem and the data we chose",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Architecture, tools and the pipeline demo",
+      "start": "architecture"
+    },
+    "s3": {
+      "description": "Warehouse design and data quality",
+      "start": "lake"
+    },
+    "s4": {
+      "description": "Dashboard and what it tells us",
+      "start": "dashboard"
+    },
+    "s5": {
+      "description": "Challenges, limits and takeaways",
+      "start": "challenges"
+    }
   },
   "faces": {
-    "space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"},
-    "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"}
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+    }
   },
   "designSystems": []
 }

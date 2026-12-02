@@ -1,14 +1,12 @@
 <section id="dashboard">
-<p class="eyebrow">DASHBOARD</p>
-<h2>Four tiles, one date filter</h2>
-<div class="row" style="gap:48px;align-items:flex-start">
-<img class="shot" src="/_blob/fa9c6992f404a450267bdd6199c82dbb" alt="Metabase dashboard: a donut of event types and a bar chart of events per day, a horizontal bar chart of the top ten repositories and activity by hour of day, each with an insight sentence beneath it" width="550" height="650" style="object-fit:contain">
-<div class="col" style="width:1066px;gap:14px">
-<div class="card blue" style="padding:14px 28px"><h3 style="font-size:38px;margin-bottom:4px">Share of events by type</h3><p style="font-size:28px">Pushes are 66.9% of events; stars and forks only about 5%.</p></div>
-<div class="card blue" style="padding:14px 28px"><h3 style="font-size:38px;margin-bottom:4px">Events per day</h3><p style="font-size:28px">Weekdays reach 4.7 to 4.8 M events; Saturday drops about 30%.</p></div>
-<div class="card blue" style="padding:14px 28px"><h3 style="font-size:38px;margin-bottom:4px">Top 10 repositories</h3><p style="font-size:28px">A few, often automated, repositories dominate (the busiest: 401,000 events).</p></div>
-<div class="card blue" style="padding:14px 28px"><h3 style="font-size:38px;margin-bottom:4px">Activity by hour (UTC)</h3><p style="font-size:28px">Peak at 12:00 UTC (1.65 M events), driven by scheduled bots.</p></div>
+<p class="eyebrow">DASHBOARD · TILES 1 AND 2</p>
+<h2 style="font-size:64px;margin-bottom:28px">What people do, and how it changes over time</h2>
+<div style="display:flex;justify-content:center">
+<img class="shot" src="/_blob/809c3aec94399cae8438eed8c03e304e" alt="Dashboard tiles: a donut of event types with legend and percentages, and a bar chart of events per day for 1 to 7 January 2024" width="1664" height="520" style="object-fit:contain">
 </div>
+<div class="cards" style="margin-top:24px">
+<div class="card blue" style="padding:18px 28px"><p style="font-size:32px"><b>Insight:</b> Pushes are 66.9% of events; stars and forks only about 5%.</p></div>
+<div class="card blue" style="padding:18px 28px"><p style="font-size:32px"><b>Insight:</b> Weekdays reach 4.7 to 4.8 M events; Saturday drops about 30%.</p></div>
 </div>
-<aside>About 1 minute, then switch to the live dashboard and move the Date filter. Each tile has a title, axis labels, a description in the info icon, and a one-sentence insight under it (those sentences describe the full week, so they do not change with the filter). The single Date filter is wired to all four tiles. Proof that the filter works end to end: for 3 to 5 January the donut total is 14,303,893, which equals the sum of the three daily bars (4,814,697 plus 4,743,664 plus 4,745,532). The top-10 tile is a horizontal bar so the repository names stay readable. The dashboard is built through Metabase's API by a script in the repo, so it is reproducible with make dashboard.</aside>
+<aside>About 1 minute, then switch to the live dashboard and move the Date filter. The dashboard has four tiles and one Date filter wired to all of them; each tile has a title, axis labels, a description in the info icon and a one-sentence insight under it (those sentences describe the full week, so they do not change with the filter). Left: share of events by type, where PushEvent is 66.9 percent. Right: events per day, with Wednesday to Friday at 4.7 to 4.8 million and Saturday 6 January about 30 percent lower. Proof that the filter works end to end: for 3 to 5 January the donut total is 14,303,893, which equals the sum of the three daily bars (4,814,697 plus 4,743,664 plus 4,745,532). The dashboard is built through Metabase's API by a script in the repo, so it is reproducible with make dashboard.</aside>
 </section>
